@@ -72,7 +72,8 @@ t.ok(hashlib.sha256(body).hexdigest() == hashlib.sha256(local_index).hexdigest()
 
 # ── 2. HTTP → HTTPS
 try:
-    code, loc, _ = get('/', base='http://' + HOST, redirect=False)
+    code, h2, _ = get('/', base='http://' + HOST, redirect=False)
+    loc = {k.lower(): v for k, v in h2.items()}.get('location', '')
     t.ok(code in (301, 308) and loc.startswith('https://' + HOST), f'http → https {code} {loc}')
 except Exception as e:
     t.ok(False, f'http→https 확인 실패: {e}')

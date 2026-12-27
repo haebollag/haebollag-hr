@@ -27,7 +27,7 @@
 | `preview/hr_mobile_summary.png` · `hr_mobile_contract.png` · `hr_mobile_severance.png` | 로컬 검증 390×844 · 요약·직원·계약·퇴직금 |
 | `preview/pwa_install_ios_390x844.png` · `pwa_install_android_390x844.png` | 홈 화면에 추가 2컷 안내 (iOS Safari · Android Chrome) |
 | `test/test_proto.py` | 로컬 Playwright 검증 (**226 PASS / 0 FAIL**) · `test/run.log` |
-| `test/verify_live.py` | 라이브 검증 (`https://hr.haebollag.com` HTTP 200·TLS·PWA·4탭·퇴직금 계산기·스크린샷) · `test/live.log` |
+| `test/verify_live.py` | 라이브 검증 (**75 PASS / 0 FAIL**) — `https://hr.haebollag.com` HTTP 200·TLS·PWA·4탭·퇴직금 계산기·스크린샷 · `test/live.log` |
 | `make_icons.py` | 아이콘 7종 생성 스크립트 (Pillow) |
 
 ## 배포 구조 (2026-12-27)
@@ -51,9 +51,15 @@ python3 -m http.server 8217
 
 ```bash
 cd /workspace/haebollag-hr
-LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu python3 test/test_proto.py   # 로컬 226 PASS
-LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu python3 test/verify_live.py   # 라이브
+LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu python3 test/test_proto.py   # 로컬 226 PASS / 0 FAIL
+LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu python3 test/verify_live.py   # 라이브 75 PASS / 0 FAIL
 ```
+
+## 검증 결과 (2026-12-27)
+
+- 로컬 `test/test_proto.py` → **226 PASS / 0 FAIL** (`test/run.log`) — 390×844·1280×800 가로 넘침 0px · 콘솔/페이지 오류 0 · 외부 네트워크 요청 0 · 4탭·퇴직금 계산기·PWA·홈 화면에 추가 2컷 안내
+- 라이브 `test/verify_live.py` → **75 PASS / 0 FAIL** (`test/live.log`) — HTTPS 200 · TLS CN=hr.haebollag.com (Let's Encrypt, ~2027-03-27) · `http://` **301 → https://** · 라이브 파일 sha256 = 로컬 일치 · SW 제어·캐시 `haebollag-hr-v1` · 4탭·퇴직금 계산기(₩7,475,212 · 1년 미만 ₩0) · 가로 넘침 0 · 콘솔 오류 0
+- 라이브 스크린샷: `preview/live_hr_mobile.png` (390×844 요약), `preview/live_hr_severance.png` (390×844 퇴직금 계산기)
 
 ## 프로토타입 요약 (전부 가상 샘플)
 

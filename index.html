@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해볼락 인사 · hr.haebollag.com</title>
+<meta name="description" content="해볼락(지역청년문화 사회적협동조합) 인사 관리 앱 — 요약 · 직원·계약 · 급여·4대보험 · 퇴직금 계산기 · 샘플 체험 모드(가상 샘플만 · 실데이터 미연결)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f6efe2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1712" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.json?v=1">
+<link rel="shortcut icon" href="/favicon.ico?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="해볼락 인사">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --bg:#f6efe2; --bg-soft:#efe5d2; --surface:#fffdf8; --surface2:#f9f3e6; --surface3:#f1e9d8;
+  --ink:#33291e; --ink-2:#4f4030; --muted:#7d6b58; --line:#e6d9c3; --line-2:#d6c5a8; --chip:#f0e4cf;
+  --accent:#2f7d87; --accent-2:#4b98a1; --accent-ink:#f6fbfb;
+  --teal-ink:#1d5760; --teal-bg:#d8ebee; --teal-line:rgba(47,125,135,.34);
+  --sage:#4f7459; --sage-2:#6b9273; --sage-bg:#e3eddd; --sage-ink:#2f5a3c;
+  --clay:#b0563a; --clay-bg:#f6dfd2; --clay-ink:#8a3a24;
+  --amber:#a8651a; --amber-bg:#f7ead2;
+  --yellow-ink:#7a6211; --yellow-bg:#f6ecc0;
+  --slate-ink:#40566b; --slate-bg:#dfe7ee;
+  --violet-ink:#5b4a7a; --violet-bg:#e8e1f2;
+  --danger:#a83a2e; --danger-bg:#f7ddd7;
+  --shadow:0 10px 30px rgba(96,63,28,.14);
+  --glow:rgba(75,152,161,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1c1712; --bg-soft:#241d16; --surface:#2a2219; --surface2:#332920; --surface3:#3a2f24;
+    --ink:#f2e8d9; --ink-2:#e0d3c0; --muted:#b5a38c; --line:#43362a; --line-2:#5a4933; --chip:#3c3125;
+    --accent:#5fb0ba; --accent-2:#4b98a1; --accent-ink:#10262a;
+    --teal-ink:#a9dbe0; --teal-bg:#1f3a3e; --teal-line:rgba(95,176,186,.36);
+    --sage:#8fbf9a; --sage-2:#6b9273; --sage-bg:#26382b; --sage-ink:#d3e8d6;
+    --clay:#e08a6e; --clay-bg:#3d271f; --clay-ink:#f4c3b0;
+    --amber:#f0b25f; --amber-bg:#3d3220;
+    --yellow-ink:#e6cf7a; --yellow-bg:#3a3218;
+    --slate-ink:#a9c3d8; --slate-bg:#24313d;
+    --violet-ink:#c9b9e6; --violet-bg:#332b45;
+    --danger:#f0957f; --danger-bg:#45231d;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+    --glow:rgba(95,176,186,.10);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh; min-height:100dvh;
+  background:radial-gradient(900px 420px at 50% -120px, var(--glow), transparent 70%), var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px; line-height:1.45; -webkit-tap-highlight-color:transparent;}
+body.sheet-open{overflow:hidden}
+button,input,select{font-family:inherit}
+[hidden]{display:none !important}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+.wrap{max-width:1080px; margin:0 auto; padding:12px 16px calc(76px + 26px + env(safe-area-inset-bottom))}
+@media (min-width:900px){ .wrap{padding:20px 24px 48px} }
+
+/* 상단 */
+.topline{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 10px}
+.back{display:inline-flex; align-items:center; gap:4px; text-decoration:none; font-size:12.5px; font-weight:750;
+  color:var(--ink-2); background:var(--surface); border:1px solid var(--line-2); border-radius:999px; padding:6px 12px}
+.back:hover{border-color:var(--accent); color:var(--teal-ink)}
+.proto-tag{font-size:11px; font-weight:700; color:var(--muted); background:var(--chip); border-radius:999px; padding:3px 9px; white-space:nowrap}
+
+.hero{display:flex; align-items:center; gap:12px; margin:2px 2px 12px}
+.logo{width:46px; height:46px; border-radius:15px; flex:none; display:grid; place-items:center;
+  background:linear-gradient(145deg,var(--accent-2),var(--accent)); box-shadow:0 6px 16px rgba(29,87,96,.28)}
+.logo svg{display:block}
+.hero h1{margin:0; font-size:22px; font-weight:800; letter-spacing:-.03em; line-height:1.2}
+.hero .sub{margin:3px 0 0; font-size:12px; font-weight:550; color:var(--muted); letter-spacing:-.005em}
+@media (min-width:900px){
+  .hero{gap:14px; margin-bottom:14px}
+  .logo{width:52px; height:52px; border-radius:17px}
+  .hero h1{font-size:27px}
+  .hero .sub{font-size:13px}
+}
+
+.controls{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 2px}
+.select-wrap{position:relative; display:inline-flex; max-width:100%}
+.select-wrap::after{content:"▾"; position:absolute; right:13px; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--muted); font-size:12px}
+.year-select{appearance:none; -webkit-appearance:none; font-size:16px; font-weight:800; letter-spacing:-.02em;
+  padding:9px 34px 9px 15px; border-radius:999px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink);
+  box-shadow:0 2px 8px rgba(96,63,28,.08); cursor:pointer; max-width:100%}
+.year-select:focus-visible{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(47,125,135,.28)}
+@media (min-width:900px){ .year-select{font-size:14.5px} }
+
+.badges{display:flex; flex-wrap:wrap; gap:6px}
+.badge{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:750; border-radius:999px; padding:5px 10px; line-height:1.2; white-space:nowrap; border:1px solid transparent}
+.badge.admin{background:var(--teal-bg); color:var(--teal-ink); border-color:var(--teal-line)}
+.badge.sample{background:var(--amber-bg); color:var(--amber); border:1px dashed var(--amber)}
+
+.sample-note{margin:10px 2px 0; padding:8px 11px; border-radius:12px; background:var(--amber-bg); color:var(--amber);
+  font-size:11.5px; font-weight:600; line-height:1.45; word-break:keep-all}
+.sample-note b{font-weight:800}
+
+/* 탭 */
+.tabs{position:fixed; left:0; right:0; bottom:0; z-index:30; display:grid; grid-template-columns:repeat(4,1fr);
+  background:var(--surface); border-top:1px solid var(--line); box-shadow:0 -6px 18px rgba(96,63,28,.10);
+  padding:0 4px calc(2px + env(safe-area-inset-bottom))}
+.tab{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  min-height:54px; padding:6px 2px; border:0; background:none; cursor:pointer; color:var(--muted);
+  font-size:11px; font-weight:750; letter-spacing:-.01em}
+.tab .tab-ic{font-size:18px; line-height:1}
+.tab[aria-selected="true"]{color:var(--teal-ink)}
+.tab[aria-selected="true"]::before{content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:26px; height:3px; border-radius:0 0 3px 3px; background:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+@media (min-width:900px){
+  .tabs{position:static; display:inline-flex; width:auto; gap:4px; padding:4px; margin-top:16px;
+    background:var(--surface2); border:1px solid var(--line); border-radius:999px; box-shadow:none}
+  .tab{flex-direction:row; gap:7px; min-height:0; padding:9px 18px; border-radius:999px; font-size:13px}
+  .tab .tab-ic{font-size:15px}
+  .tab[aria-selected="true"]{background:var(--surface); box-shadow:0 2px 8px rgba(96,63,28,.12)}
+  .tab[aria-selected="true"]::before{display:none}
+}
+
+.view{margin-top:14px}
+@media (min-width:900px){ .view{margin-top:18px} }
+
+.view-head{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin:2px 2px 12px; flex-wrap:wrap}
+.view-head > div{flex:1 1 200px; min-width:0}
+.view-head > .btn{flex:none}
+.view-head h2{margin:0; font-size:19px; font-weight:800; letter-spacing:-.025em; line-height:1.25; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.view-sub{margin:3px 0 0; font-size:12px; color:var(--muted); font-weight:500; letter-spacing:-.005em; word-break:keep-all}
+.count{font-size:11.5px; font-weight:750; color:var(--muted); background:var(--chip); border-radius:999px; padding:1px 8px; line-height:1.5; white-space:nowrap}
+
+/* 버튼 */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:999px; padding:10px 16px;
+  font-size:13.5px; font-weight:750; font-family:inherit; cursor:pointer; border:1px solid transparent; line-height:1.2; white-space:nowrap}
+.btn.primary{background:var(--accent); color:var(--accent-ink); box-shadow:0 4px 12px rgba(29,87,96,.26)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--surface); border-color:var(--line-2); color:var(--ink)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.sm{padding:7px 11px; font-size:12px}
+.btn[disabled],.btn[aria-disabled="true"]{background:var(--surface3); color:var(--muted); border-color:var(--line); box-shadow:none; cursor:not-allowed; filter:none}
+.link-btn{border:0; background:none; padding:2px 0; color:var(--teal-ink); font-size:12.5px; font-weight:750; cursor:pointer; font-family:inherit}
+.link-btn:hover{text-decoration:underline}
+
+/* 카드 공통 */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:14px;
+  box-shadow:0 2px 10px rgba(96,63,28,.05); min-width:0}
+@media (min-width:900px){ .card{border-radius:20px; padding:18px} }
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 10px; flex-wrap:wrap}
+.card-head h2,.card h3{margin:0; font-size:14.5px; font-weight:800; letter-spacing:-.015em}
+.card + .card, .card + .view-head{margin-top:10px}
+@media (min-width:900px){ .card + .card{margin-top:14px} }
+
+/* 요약 */
+.stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+@media (min-width:900px){ .stats{grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px} }
+.stat{position:relative; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:12px 12px 12px 15px;
+  overflow:hidden; box-shadow:0 2px 10px rgba(96,63,28,.05); min-width:0; --stat-c:var(--accent)}
+.stat::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--stat-c)}
+.stat-headcount{--stat-c:var(--accent)}
+.stat-payroll{--stat-c:var(--accent-2)}
+.stat-insurance{--stat-c:#7b6aa6}
+.stat-severance{--stat-c:var(--sage)}
+.stat-label{display:block; font-size:12px; font-weight:750; color:var(--muted); letter-spacing:-.01em}
+.stat-value{display:block; margin-top:3px; font-size:18px; font-weight:800; letter-spacing:-.03em; line-height:1.22;
+  font-variant-numeric:tabular-nums; white-space:nowrap}
+.stat-sub{display:block; margin-top:5px; font-size:10.5px; color:var(--muted); line-height:1.4; word-break:keep-all}
+@media (min-width:900px){ .stat{padding:16px 16px 15px 19px} .stat-value{font-size:25px} .stat-sub{font-size:11.5px} }
+
+.quick-links{display:flex; flex-wrap:wrap; gap:6px 14px; margin:8px 2px 0}
+.summary-grid{display:grid; gap:10px; margin-top:10px; align-items:start}
+@media (min-width:900px){ .summary-grid{grid-template-columns:1.22fr 1fr; gap:14px; margin-top:14px; align-items:start} }
+
+/* 알림 */
+.alerts{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.alert{display:flex; align-items:flex-start; gap:10px; background:var(--surface2); border:1px solid var(--line);
+  border-left:4px solid var(--ac, var(--accent)); border-radius:14px; padding:10px 11px; min-width:0}
+.alert-ic{flex:none; width:28px; height:28px; border-radius:9px; background:var(--ac-bg, var(--chip)); display:grid; place-items:center; font-size:14px}
+.alert-body{flex:1; min-width:0}
+.alert-title{display:block; font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.3; color:var(--ink); word-break:keep-all}
+.alert-sub{display:block; margin-top:2px; font-size:11.5px; color:var(--muted); line-height:1.45; word-break:keep-all; overflow-wrap:anywhere}
+.alert-dday{flex:none; font-size:11.5px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--ac, var(--accent)); background:var(--ac-bg, var(--chip)); border-radius:999px; padding:3px 8px; white-space:nowrap}
+.alert.lv-red{--ac:var(--danger); --ac-bg:var(--danger-bg)}
+.alert.lv-amber{--ac:var(--amber); --ac-bg:var(--amber-bg)}
+.alert.lv-yellow{--ac:var(--yellow-ink); --ac-bg:var(--yellow-bg)}
+.alert.lv-green{--ac:var(--sage); --ac-bg:var(--sage-bg)}
+
+.note-list{margin:0; padding:0 0 0 16px; font-size:12px; line-height:1.65; color:var(--ink-2); word-break:keep-all}
+.note-list li::marker{color:var(--accent)}
+.note-list b{font-weight:750}
+
+/* 칩 */
+.chip{display:inline-block; font-size:11px; font-weight:750; padding:2px 8px; border-radius:999px; line-height:1.45; white-space:nowrap}
+.cg-regular{background:var(--teal-bg); color:var(--teal-ink)}
+.cg-temp{background:var(--violet-bg); color:var(--violet-ink)}
+
+/* 직원 목록 */
+.emp-list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.emp{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:11px 12px; box-shadow:0 2px 10px rgba(96,63,28,.05); min-width:0}
+.emp-top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.emp-id{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0}
+.emp-name{font-size:14.5px; font-weight:800; letter-spacing:-.02em}
+.emp-ct{font-size:11px; font-weight:750; color:var(--muted); background:var(--chip); border-radius:999px; padding:2px 8px; white-space:nowrap}
+.emp-ct.has-pending{background:var(--amber-bg); color:var(--amber)}
+.emp-role{margin:4px 0 0; font-size:12px; color:var(--ink-2); font-weight:600; word-break:keep-all}
+.emp-meta{margin:3px 0 0; font-size:11.5px; color:var(--muted); font-weight:600; word-break:keep-all}
+.emp-meta b{color:var(--ink-2); font-weight:800; font-variant-numeric:tabular-nums}
+@media (min-width:900px){ .emp-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} }
+
+/* 근로계약서 */
+.contract-note{margin:0 0 10px; padding:10px 11px; border-radius:12px; background:var(--teal-bg); color:var(--teal-ink);
+  font-size:12px; font-weight:600; line-height:1.5; word-break:keep-all}
+.contract-note b{font-weight:800}
+.chips{display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px}
+.fchip{border:1px solid var(--line-2); background:var(--surface); color:var(--muted); font-size:12px; font-weight:750;
+  border-radius:999px; padding:6px 11px; cursor:pointer; font-family:inherit; white-space:nowrap}
+.fchip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.fchip:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.ct-list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.ct{border:1px solid var(--line); border-radius:14px; padding:10px 11px; background:var(--surface2); min-width:0}
+.ct[data-status="valid"]{border-color:var(--teal-line); background:var(--surface)}
+.ct[data-status="pending"]{border-style:dashed; border-color:var(--amber)}
+.ct-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.ct-file{font-size:12px; font-weight:750; color:var(--ink); word-break:break-all; line-height:1.4; min-width:0; font-variant-numeric:tabular-nums}
+.badge-status{flex:none; display:inline-flex; align-items:center; font-size:11px; font-weight:800; border-radius:999px; padding:3px 9px; line-height:1.3; white-space:nowrap; border:1px solid transparent}
+.st-valid{background:var(--teal-bg); color:var(--teal-ink); border-color:var(--teal-line)}
+.st-past{background:var(--chip); color:var(--muted); border-color:var(--line-2)}
+.st-pending{background:var(--amber-bg); color:var(--amber); border-style:dashed; border-color:var(--amber)}
+.ct-meta{margin:5px 0 0; font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere}
+.ct-badges{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px}
+.badge-confirm{display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:800; border-radius:999px; padding:3px 8px;
+  background:var(--slate-bg); color:var(--slate-ink); border:1px solid rgba(64,86,107,.28); white-space:nowrap}
+.ct-actions{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.ct-actions .btn{flex:1 1 130px}
+.table-note{margin:8px 0 0; font-size:11px; color:var(--muted); line-height:1.5; word-break:keep-all}
+.table-note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; background:var(--chip); border-radius:5px; padding:1px 4px; word-break:break-all}
+
+/* 연차 메모 */
+.leave-list{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:5px}
+.leave-list li{font-size:12px; font-weight:650; color:var(--ink-2); padding:7px 10px; border-radius:10px; background:var(--surface2); border:1px dashed var(--line-2); word-break:keep-all; overflow-wrap:anywhere}
+.leave-list li.memo{background:var(--teal-bg); color:var(--teal-ink); border-style:solid; border-color:var(--teal-line)}
+.leave-form{display:flex; gap:6px}
+.leave-form input{flex:1; min-width:0; font-size:16px; padding:9px 11px; border-radius:12px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); font-weight:600}
+.leave-form input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(47,125,135,.22)}
+.leave-form .btn{flex:none}
+
+/* 급여 대장 */
+.mini-select{font-size:16px; font-weight:750; padding:7px 11px; border-radius:999px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); max-width:100%; min-width:0}
+.mini-select:focus-visible{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(47,125,135,.25)}
+@media (min-width:900px){ .mini-select{font-size:13.5px} }
+.pay-totals{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 10px}
+.pt{background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:8px 9px; min-width:0}
+.pt span{display:block; font-size:10.5px; font-weight:750; color:var(--muted); letter-spacing:-.01em; white-space:nowrap}
+.pt b{display:block; margin-top:2px; font-size:13px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; white-space:nowrap}
+.pt.pt-net{background:var(--teal-bg); border-color:var(--teal-line)}
+.pt.pt-net b{color:var(--teal-ink)}
+@media (min-width:900px){ .pt b{font-size:17px} .pt span{font-size:11.5px} }
+.pay-list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.pay-row{border:1px solid var(--line); border-radius:14px; padding:10px 11px; background:var(--surface2); min-width:0}
+.pay-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.pay-who{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0}
+.pay-name{font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+.pay-net{display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap}
+.pay-net span{font-size:10.5px; font-weight:750; color:var(--muted)}
+.pay-net strong{font-size:15px; font-weight:800; letter-spacing:-.03em; color:var(--teal-ink)}
+.pay-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 10px; margin:8px 0 0}
+.pay-grid > div{display:flex; align-items:baseline; justify-content:space-between; gap:6px; min-width:0}
+.pay-grid dt{font-size:11px; font-weight:650; color:var(--muted); white-space:nowrap}
+.pay-grid dd{margin:0; font-size:12px; font-weight:750; color:var(--ink-2); white-space:nowrap; font-variant-numeric:tabular-nums}
+@media (min-width:900px){ .pay-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} .pay-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+
+/* 4대 보험 표 */
+.ins-table{display:grid; gap:0}
+.ins-row{display:grid; grid-template-columns:1.15fr 1fr 1fr 1fr; gap:4px; align-items:baseline; padding:7px 2px; border-bottom:1px dashed var(--line); font-size:12px}
+.ins-row > span{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; color:var(--ink-2)}
+.ins-row > span:first-child{text-align:left; color:var(--ink); font-weight:750}
+.ins-row.ins-head{font-size:10.5px; font-weight:750; color:var(--muted); border-bottom:1px solid var(--line-2); padding-top:0}
+.ins-row.ins-head > span{color:var(--muted); font-weight:750}
+.ins-row.ins-total{border-bottom:0; border-top:1.5px solid var(--line-2); font-weight:800}
+.ins-row.ins-total > span{font-weight:800; color:var(--ink)}
+.ins-row.ins-total > span:first-child{color:var(--ink)}
+.ins-row .zero{color:var(--muted); font-weight:600}
+@media (min-width:900px){ .ins-row{font-size:13.5px; padding:9px 2px} .ins-row.ins-head{font-size:11.5px} }
+
+details.details > summary{list-style:none; cursor:pointer; font-size:13.5px; font-weight:800; letter-spacing:-.015em; display:flex; align-items:center; justify-content:space-between; gap:8px}
+details.details > summary::-webkit-details-marker{display:none}
+details.details > summary::after{content:"▾"; color:var(--muted); font-size:12px}
+details.details[open] > summary::after{content:"▴"}
+.details-body{margin-top:8px; font-size:11.5px; color:var(--ink-2); line-height:1.6; word-break:keep-all}
+.details-body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; background:var(--chip); border-radius:5px; padding:1px 4px; word-break:break-all}
+.details-body ul{margin:6px 0 0; padding:0 0 0 16px}
+.details-body li{margin-top:2px}
+
+/* 퇴직금 계산기 */
+.calc-card .card-head{margin-bottom:8px}
+.presets{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px}
+.preset{border:1px solid var(--line-2); background:var(--surface2); color:var(--ink-2); font-size:11.5px; font-weight:750;
+  border-radius:999px; padding:6px 10px; cursor:pointer; font-family:inherit; white-space:nowrap}
+.preset[aria-pressed="true"]{background:var(--teal-bg); border-color:var(--teal-line); color:var(--teal-ink)}
+.preset:hover{border-color:var(--accent)}
+.calc-form .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.field{display:flex; flex-direction:column; gap:4px; min-width:0}
+.field.span2{grid-column:1 / -1}
+.field > span{font-size:11.5px; font-weight:750; color:var(--muted)}
+.field input,.field select{width:100%; min-width:0; font-size:16px; padding:10px 12px; border-radius:12px;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink); font-weight:650}
+.field input:focus,.field select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(47,125,135,.22)}
+@media (min-width:900px){ .field input,.field select{font-size:14.5px} }
+
+.seg{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:4px; margin:0 0 8px;
+  background:var(--surface2); border:1px solid var(--line); border-radius:16px}
+.seg.seg2{grid-template-columns:repeat(2,minmax(0,1fr)); margin:0}
+.seg-btn{border:0; background:none; font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.02em;
+  color:var(--muted); padding:8px 4px; border-radius:12px; cursor:pointer; white-space:nowrap}
+.seg-btn[aria-selected="true"]{background:var(--surface); color:var(--teal-ink); box-shadow:0 2px 8px rgba(96,63,28,.12)}
+.seg-btn:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+@media (min-width:900px){
+  .seg{display:inline-grid; grid-template-columns:repeat(3,minmax(150px,1fr)); border-radius:999px}
+  .seg.seg2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-radius:14px}
+  .seg-btn{padding:10px 14px; border-radius:999px; font-size:13px}
+}
+.form-error{margin:10px 0 0; padding:8px 11px; border-radius:10px; background:var(--danger-bg); color:var(--danger); font-size:12.5px; font-weight:650; word-break:keep-all}
+
+.calc-result{margin-top:12px; border-top:1.5px dashed var(--line-2); padding-top:12px}
+.calc-flag{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; border-radius:999px; padding:5px 11px;
+  background:var(--teal-bg); color:var(--teal-ink); border:1px solid var(--teal-line); line-height:1.35; word-break:keep-all}
+.calc-flag.bad{background:var(--amber-bg); color:var(--amber); border:1px dashed var(--amber)}
+.calc-break{display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; margin:12px 0 0}
+.calc-break > div{min-width:0}
+.calc-break dt{font-size:11px; font-weight:700; color:var(--muted); margin:0}
+.calc-break dd{margin:2px 0 0; font-size:13.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); font-variant-numeric:tabular-nums; word-break:keep-all}
+.calc-break dd small{display:block; font-size:10.5px; font-weight:600; color:var(--muted); letter-spacing:0; margin-top:1px}
+.calc-amount{margin-top:12px; padding:12px 13px; border-radius:16px; background:var(--teal-bg); color:var(--teal-ink); display:flex; flex-direction:column; gap:2px}
+.calc-amount.is-off{background:var(--surface2); color:var(--ink-2); border:1px dashed var(--line-2)}
+.calc-amount > span{font-size:11.5px; font-weight:750; opacity:.85}
+.calc-amount strong{font-size:24px; font-weight:800; letter-spacing:-.035em; line-height:1.2; font-variant-numeric:tabular-nums; white-space:nowrap}
+.calc-amount small{font-size:10.5px; font-weight:650; opacity:.8; font-variant-numeric:tabular-nums; word-break:keep-all}
+@media (min-width:900px){ .calc-amount strong{font-size:30px} .calc-break{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.calc-warn{margin:12px 0 0; padding:10px 11px; border-radius:12px; background:var(--amber-bg); color:var(--amber);
+  font-size:11.5px; font-weight:650; line-height:1.5; word-break:keep-all}
+.calc-warn b{font-weight:800}
+
+.accrual-list{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.accrual{border:1px solid var(--line); border-radius:14px; padding:10px 11px; background:var(--surface2); min-width:0}
+.accrual-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.accrual-who{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0}
+.accrual-name{font-size:13px; font-weight:800; letter-spacing:-.02em}
+.accrual-amount{font-size:14.5px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--teal-ink)}
+.accrual-amount.off{color:var(--muted)}
+.accrual-meta{margin:4px 0 0; font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.5; word-break:keep-all}
+.accrual-meta b{color:var(--ink-2); font-weight:750; font-variant-numeric:tabular-nums}
+.accrual-note{margin:4px 0 0; font-size:11px; color:var(--amber); font-weight:700; word-break:keep-all}
+.chip-on{background:var(--teal-bg); color:var(--teal-ink)}
+.chip-off{background:var(--amber-bg); color:var(--amber)}
+@media (min-width:900px){ .accrual-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} }
+
+.info-card h3{font-size:14px; margin-bottom:2px}
+.info-card .bullets{margin:8px 0 0; padding:0 0 0 16px; font-size:12px; line-height:1.65; color:var(--ink-2); word-break:keep-all}
+.info-card .bullets li::marker{color:var(--accent)}
+.info-card .bullets b{font-weight:750}
+
+/* 바텀시트 */
+.sheet-backdrop{position:fixed; inset:0; background:rgba(28,20,10,.5); z-index:60}
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:61; background:var(--surface); border-radius:22px 22px 0 0;
+  padding:8px 16px calc(16px + env(safe-area-inset-bottom)); max-height:90vh; max-height:90dvh; overflow-y:auto;
+  box-shadow:0 -12px 40px rgba(40,25,10,.25); animation:sheetUp .22s ease}
+@keyframes sheetUp{from{transform:translateY(26px); opacity:.55} to{transform:none; opacity:1}}
+.sheet-grab{width:38px; height:4px; border-radius:2px; background:var(--line-2); margin:2px auto 8px}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+.sheet-head h2{margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em}
+.sheet-close{width:32px; height:32px; border-radius:50%; border:1px solid var(--line-2); background:var(--surface2); color:var(--ink-2); font-size:14px; cursor:pointer; display:grid; place-items:center}
+@media (min-width:640px){
+  .sheet{left:50%; right:auto; bottom:auto; top:50%; transform:translate(-50%,-50%); width:min(540px, calc(100vw - 32px));
+    border-radius:22px; max-height:88vh; animation:none; padding-bottom:18px}
+  .sheet-grab{display:none}
+}
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.sheet-actions{display:flex; gap:8px; margin-top:12px}
+.sheet-actions .btn{flex:1; padding:12px 14px}
+
+/* 토스트 */
+.toast{position:fixed; left:50%; bottom:calc(78px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(8px); z-index:80;
+  background:#33291e; color:#fff8ef; font-size:12.5px; font-weight:650; padding:10px 15px; border-radius:999px;
+  box-shadow:0 8px 24px rgba(20,12,4,.3); max-width:calc(100vw - 32px); text-align:center;
+  opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease}
+.toast.show{opacity:1; transform:translateX(-50%)}
+@media (min-width:900px){ .toast{bottom:28px} }
+.foot{margin:18px 0 0; text-align:center; font-size:11px; color:var(--muted); line-height:1.6}
+.foot p{margin:0}
+.install{display:inline-flex; align-items:center; gap:7px; margin-top:10px; border:1px solid var(--accent); background:var(--accent); color:var(--accent-ink);
+  border-radius:999px; padding:10px 19px; font-size:13.5px; font-weight:700; font-family:inherit; cursor:pointer;
+  box-shadow:0 5px 16px rgba(29,87,96,.26)}
+.install:hover{filter:brightness(1.05)}
+.install:active{transform:scale(.98)}
+.install:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(47,125,135,.4)}
+.install[hidden]{display:none}
+/* ── 홈 화면에 추가(앱 설치) 2컷 안내 시트 ── */
+.ig-backdrop[hidden]{display:none}
+.ig-backdrop{position:fixed; inset:0; z-index:150; display:flex; align-items:flex-end; justify-content:center; background:rgba(20,14,8,.55)}
+@media (min-width:720px){ .ig-backdrop{align-items:center; padding:20px} }
+.ig-sheet{position:relative; width:100%; max-width:480px; max-height:88dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--surface); color:var(--ink); border-radius:22px 22px 0 0; padding:20px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,.24); animation:ig-up .2s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:720px){ .ig-sheet{border-radius:22px; padding-bottom:18px} }
+@keyframes ig-up{from{transform:translateY(18px); opacity:.5} to{transform:none; opacity:1}}
+@media (prefers-reduced-motion:reduce){ .ig-sheet{animation:none} }
+.ig-x{position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--surface2); color:var(--ink); font-size:15px; cursor:pointer; line-height:1}
+.ig-sheet h2{margin:0 40px 6px 0; font-size:19px; font-weight:800; letter-spacing:-.025em; line-height:1.3; word-break:keep-all}
+.ig-lead{margin:0 0 12px; font-size:14px; color:var(--muted); line-height:1.45; word-break:keep-all}
+.ig-kakao{margin:0 0 12px; padding:10px 12px; border-radius:12px; background:var(--amber-bg); color:var(--amber); font-size:13px; font-weight:700; line-height:1.5; word-break:keep-all}
+.ig-steps{list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; gap:8px}
+.ig-steps li{display:flex; align-items:flex-start; gap:10px; padding:12px; border-radius:14px; background:var(--surface2); font-size:15px; line-height:1.45}
+.ig-num{flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800}
+.ig-steps b{display:block; font-weight:700; overflow-wrap:anywhere; word-break:keep-all}
+.ig-sub{display:block; margin-top:2px; font-size:12.5px; color:var(--muted); font-weight:500; line-height:1.45; word-break:keep-all}
+.ig-note{margin:0 0 14px; font-size:12px; color:var(--muted); line-height:1.5; word-break:keep-all}
+.ig-actions{display:flex; align-items:center; gap:8px}
+.ig-never{flex:none; border:0; background:transparent; color:var(--muted); font-size:12.5px; font-weight:600; text-decoration:underline; text-underline-offset:2px; padding:10px 4px; cursor:pointer; font-family:inherit}
+.ig-ok{flex:1; min-height:48px; border:0; border-radius:13px; background:var(--accent); color:var(--accent-ink); font-size:15px; font-weight:700; cursor:pointer; font-family:inherit}
+.ig-x:focus-visible,.ig-never:focus-visible,.ig-ok:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(47,125,135,.45)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline">
+    <a class="back" id="backLink" href="https://work.haebollag.com">‹ 업무 포털</a>
+    <span class="proto-tag" id="protoTag">샘플 체험 모드 · v0.1</span>
+  </div>
+
+  <header class="hero">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="28" height="28" fill="none">
+        <circle cx="18" cy="17" r="6" fill="#f6fbfb"/>
+        <path d="M7 35c0-6 5-10 11-10s11 4 11 10" stroke="#f6fbfb" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="34" cy="19" r="4.5" fill="#bfe3e6"/>
+        <path d="M31 29c5 .4 9.5 3.2 10 6.4" stroke="#bfe3e6" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="hero-txt">
+      <h1>해볼락 인사</h1>
+      <p class="sub" id="heroSub">지역청년문화 사회적협동조합 · 인사 관리</p>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="badges">
+      <span class="badge admin" id="adminBadge" title="관리자 2명: 백승열 · 이산하 (2단계에서 Google Workspace 로그인 + 2단계 인증 연동 예정)">👤 관리자: 백승열 · 이산하</span>
+      <span class="badge sample" id="sampleBadge">샘플 체험 모드 · 실데이터 미연결</span>
+    </div>
+  </div>
+  <p class="sample-note" id="sampleNote" title="실제 직원 정보 아님 · 실데이터 미연결(가상 샘플만)">샘플 체험 모드 · 모든 이름·급여·계약서는 <b>가상 샘플</b> · <b>실데이터 미연결</b></p>
+
+  <nav class="tabs" role="tablist" aria-label="화면 전환">
+    <button class="tab" type="button" role="tab" id="tab-summary" data-tab="summary" aria-selected="true" aria-controls="view-summary"><span class="tab-ic" aria-hidden="true">📊</span><span>요약</span></button>
+    <button class="tab" type="button" role="tab" id="tab-staff" data-tab="staff" aria-selected="false" aria-controls="view-staff"><span class="tab-ic" aria-hidden="true">👥</span><span>직원·계약</span></button>
+    <button class="tab" type="button" role="tab" id="tab-payroll" data-tab="payroll" aria-selected="false" aria-controls="view-payroll"><span class="tab-ic" aria-hidden="true">💰</span><span>급여·4대보험</span></button>
+    <button class="tab" type="button" role="tab" id="tab-severance" data-tab="severance" aria-selected="false" aria-controls="view-severance"><span class="tab-ic" aria-hidden="true">🧮</span><span>퇴직금</span></button>
+  </nav>
+
+  <!-- 1. 요약 -->
+  <section class="view" id="view-summary" role="tabpanel" aria-labelledby="tab-summary">
+    <div class="stats">
+      <article class="stat stat-headcount" id="stat-headcount">
+        <span class="stat-label">재직 인원</span>
+        <strong class="stat-value num">—</strong>
+        <span class="stat-sub">—</span>
+      </article>
+      <article class="stat stat-payroll" id="stat-payroll">
+        <span class="stat-label">이번 달 예상 급여</span>
+        <strong class="stat-value num">—</strong>
+        <span class="stat-sub">—</span>
+      </article>
+      <article class="stat stat-insurance" id="stat-insurance">
+        <span class="stat-label">4대 보험 합계</span>
+        <strong class="stat-value num">—</strong>
+        <span class="stat-sub">—</span>
+      </article>
+      <article class="stat stat-severance" id="stat-severance">
+        <span class="stat-label">퇴직금 적립 추정</span>
+        <strong class="stat-value num">—</strong>
+        <span class="stat-sub">—</span>
+      </article>
+    </div>
+    <div class="quick-links">
+      <button class="link-btn" type="button" data-goto="severance">퇴직금 계산기 열기 →</button>
+      <button class="link-btn" type="button" data-goto="payroll">급여 대장 보기 →</button>
+      <button class="link-btn" type="button" data-goto="staff">직원·계약서 보기 →</button>
+    </div>
+
+    <div class="summary-grid">
+      <article class="card" id="alertCard">
+        <div class="card-head">
+          <h2>근속 · 계약 알림</h2>
+          <span class="count" id="alertAsOf">2026-12-27 기준 · 샘플</span>
+        </div>
+        <ul class="alerts" id="alertList"></ul>
+      </article>
+
+      <article class="card" id="memoCard">
+        <div class="card-head">
+          <h2>이 화면에 대한 메모</h2>
+          <span class="count">샘플 체험 모드</span>
+        </div>
+        <ul class="note-list">
+          <li>실제 직원 데이터 <b>0건</b> — 화면의 모든 이름·급여·계약서는 <b>가상 샘플</b>이에요.</li>
+          <li><b>관리자: 백승열 · 이산하</b> (2명) · 2단계에서 Google Workspace 로그인 + 2단계 인증 연동 예정</li>
+          <li>근로계약서는 앱이 자동 판단하지 않고, <b>사용자가 직접 첨부·확정</b>한 것만 유효본으로 표시해요.</li>
+          <li>호스팅: <b>GitHub Pages</b> · <code>hr.haebollag.com</code> (샘플 체험 모드 · 정적 UI만 올라가요)</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. 직원·계약 -->
+  <section class="view" id="view-staff" role="tabpanel" aria-labelledby="tab-staff" hidden>
+    <div class="view-head">
+      <div>
+        <h2>직원·계약 <span class="count" id="empCount">—</span></h2>
+        <p class="view-sub">가상 샘플 직원 목록 · 근로계약서는 여러 버전 중 직접 첨부·확정</p>
+      </div>
+    </div>
+
+    <ul class="emp-list" id="empList"></ul>
+
+    <article class="card" id="contractSection">
+      <div class="card-head">
+        <h2>근로계약서 <span class="count" id="contractCount">—</span></h2>
+        <button class="btn primary sm" type="button" id="addContractBtn">＋ 계약서 자리 추가</button>
+      </div>
+      <p class="contract-note" id="contractNote">계약서 파일은 여러 버전이 섞여 있어 <b>앱이 자동으로 판단하지 않아요.</b> <b>사용자가 직접 첨부·확정</b>한 것만 <b>유효본</b>으로 표시돼요. (지금은 파일 자리만 있는 샘플 화면 · 실제 업로드 없음)</p>
+      <div class="chips" role="group" aria-label="계약서 상태 필터" id="ctFilter">
+        <button type="button" class="fchip" data-ctfilter="ALL" aria-pressed="true">전체</button>
+        <button type="button" class="fchip" data-ctfilter="valid" aria-pressed="false">유효본</button>
+        <button type="button" class="fchip" data-ctfilter="past" aria-pressed="false">과거·참고용</button>
+        <button type="button" class="fchip" data-ctfilter="pending" aria-pressed="false">미확정</button>
+      </div>
+      <ul class="ct-list" id="ctList"></ul>
+      <p class="table-note">파일은 실제로 업로드·연결되지 않아요 — 2단계에서 Google Drive의 근로계약서 목록을 <b>읽기 전용</b>으로 나열하고, 어떤 파일이 유효본인지는 백승열님이 직접 지정합니다.</p>
+    </article>
+
+    <article class="card" id="leaveSection">
+      <div class="card-head">
+        <h2>연차·휴가 간이 메모 <span class="count">경량</span></h2>
+        <span class="count">출퇴근 체크 없음</span>
+      </div>
+      <p class="contract-note" style="background:var(--surface2); color:var(--ink-2); border:1px dashed var(--line-2)">근태는 <b>연차·휴가만 가볍게 메모</b>하는 경량 옵션이에요. 출퇴근 체크·근무시간 집계는 넣지 않아요. (샘플)</p>
+      <ul class="leave-list" id="leaveList"></ul>
+      <form class="leave-form" id="leaveForm" novalidate>
+        <input id="leaveInput" maxlength="60" placeholder="예: 12/30 김민수(샘플) 오전 반차 예정" aria-label="연차·휴가 메모" autocomplete="off">
+        <button class="btn ghost" type="submit" id="leaveAddBtn">메모 추가</button>
+      </form>
+      <p class="table-note">여기에 적은 메모는 이 화면(브라우저 메모리)에만 남아요 · 저장·연동 없음</p>
+    </article>
+  </section>
+
+  <!-- 3. 급여·4대보험 -->
+  <section class="view" id="view-payroll" role="tabpanel" aria-labelledby="tab-payroll" hidden>
+    <div class="view-head">
+      <div>
+        <h2>급여·4대보험</h2>
+        <p class="view-sub">월별 급여 대장 · 4대 보험 근로자/사업주 분리 · 원천세 · 실수령액 (샘플)</p>
+      </div>
+    </div>
+
+    <div class="controls" style="margin:0 2px 10px">
+      <div class="select-wrap">
+        <label class="sr-only" for="monthSelect">월 선택</label>
+        <select id="monthSelect" class="year-select" aria-label="월 선택">
+          <option value="2026-12" selected>2026년 12월 (기본)</option>
+          <option value="2026-11">2026년 11월</option>
+          <option value="2026-10">2026년 10월</option>
+        </select>
+      </div>
+    </div>
+
+    <article class="card" id="payrollCard">
+      <div class="card-head">
+        <h2>월별 급여 대장 <span class="count" id="payrollCount">—</span></h2>
+        <span class="count" id="payrollMonthLabel">—</span>
+      </div>
+      <div class="pay-totals" id="payTotals">
+        <div class="pt"><span>지급 합계</span><b class="num" id="pt-gross">—</b></div>
+        <div class="pt"><span>공제 합계</span><b class="num" id="pt-deduct">—</b></div>
+        <div class="pt pt-net"><span>실수령 합계</span><b class="num" id="pt-net">—</b></div>
+      </div>
+      <ul class="pay-list" id="payList"></ul>
+      <p class="table-note">지급액 − (4대 보험 근로자 부담 + 소득세 + 지방소득세) = 실수령액 · 모든 금액은 가상 샘플이에요. 월별 대장은 10~12월 샘플 3개월이고 금액 변동은 없는 예시예요.</p>
+    </article>
+
+    <article class="card" id="insuranceCard">
+      <div class="card-head">
+        <h2>4대 보험 부담 분리</h2>
+        <select id="insEmp" class="mini-select" aria-label="직원 선택">
+          <option value="ALL" selected>전체 4명</option>
+          <option value="e1">김민수(샘플)</option>
+          <option value="e2">박지영(샘플)</option>
+          <option value="e3">이도현(샘플)</option>
+          <option value="e4">최하늘(샘플)</option>
+        </select>
+      </div>
+      <div class="ins-table" id="insTable" role="table" aria-label="4대 보험 근로자·사업주 부담"></div>
+      <p class="table-note" id="insRatesNote">2026년 요율 기준(샘플) · 국민연금 9.5%(각 4.75%) · 건강보험 7.19%(각 3.595%) · 장기요양 건강보험료의 13.14% · 고용보험 근로자 0.9% / 사업주 1.15%(실업급여 0.9% + 고용안정·직업능력개발 0.25%) · 산재 1.47%(사업주 전액 · 전 업종 평균값, 실제는 업종별 요율) · 10원 미만 절사.</p>
+    </article>
+
+    <details class="card details" id="insSource">
+      <summary>고용보험 산출내역서 양식과 항목 맞추기</summary>
+      <div class="details-body">
+        드라이브의 <code>11-4. 4대 사회보험 산출내역서(고용보험).xlsx</code> 열 이름 구조(값 아님)만 참고했어요.
+        <ul>
+          <li>기본 열: <code>순번 · 근로자 구분 · 근로자명 · 생년월일 · 근로자원부번호 · 고용일 · 고용종료일 · 휴직자월평 · 월평균보수금액</code></li>
+          <li>산정 보험료(해당월 ①): <code>근로자 실업급여 · 사업주 실업급여 · 사업주 고안직능 · 합계</code></li>
+          <li>재산정 보험료(해당년도 ②) · <code>정산보수총액</code> · <code>정산보험료(③)</code> · <code>보험료 합계(①+②+③)</code></li>
+        </ul>
+        앱의 고용보험 행(근로자 0.9% / 사업주 0.9% + 고용안정·직업능력개발 0.25%)을 그대로 위 열 구성에 옮겨 적을 수 있어요.
+      </div>
+    </details>
+  </section>
+
+  <!-- 4. 퇴직금 -->
+  <section class="view" id="view-severance" role="tabpanel" aria-labelledby="tab-severance" hidden>
+    <div class="view-head">
+      <div>
+        <h2>퇴직금</h2>
+        <p class="view-sub">입사일 · 퇴사(예정)일 · 임금으로 즉시 계산 (간이 추정 · 샘플)</p>
+      </div>
+    </div>
+
+    <article class="card calc-card" id="calcCard">
+      <div class="card-head">
+        <h2>퇴직금 계산기</h2>
+        <span class="count">간이 추정</span>
+      </div>
+      <div class="presets" id="calcPresets" role="group" aria-label="샘플 직원 불러오기">
+        <button type="button" class="preset" data-preset="e1" aria-pressed="false">김민수(샘플)</button>
+        <button type="button" class="preset" data-preset="e2" aria-pressed="false">박지영(샘플)</button>
+        <button type="button" class="preset" data-preset="e3" aria-pressed="false">이도현(샘플)</button>
+        <button type="button" class="preset" data-preset="e4" aria-pressed="false">최하늘(샘플)</button>
+      </div>
+      <form class="calc-form" id="calcForm" novalidate>
+        <div class="form-grid">
+          <label class="field"><span>입사일</span><input type="date" id="calc-join" value="2024-03-04" required></label>
+          <label class="field"><span>퇴사(예정)일</span><input type="date" id="calc-leave" value="2026-12-31" required></label>
+          <div class="field span2">
+            <span>임금 입력 방식</span>
+            <div class="seg seg2" role="tablist" aria-label="임금 입력 방식">
+              <button type="button" class="seg-btn" role="tab" id="segbtn-monthly" data-calcmode="monthly" aria-selected="true" aria-controls="calc-wage">월급으로 입력</button>
+              <button type="button" class="seg-btn" role="tab" id="segbtn-lump" data-calcmode="lump" aria-selected="false" aria-controls="calc-wage">최근 3개월 총액</button>
+            </div>
+          </div>
+          <label class="field span2"><span id="calc-wage-label">월급 (세전)</span>
+            <input id="calc-wage" type="number" inputmode="numeric" min="0" step="1000" value="2700000">
+          </label>
+        </div>
+        <p class="form-error" id="calcError" role="alert" hidden></p>
+      </form>
+
+      <div class="calc-result" id="calcResult" aria-live="polite">
+        <div class="calc-flag" id="calcFlag">—</div>
+        <dl class="calc-break">
+          <div><dt>근속일수</dt><dd id="calc-days">—</dd></div>
+          <div><dt>최근 3개월 일수</dt><dd id="calc-days3">—</dd></div>
+          <div><dt>최근 3개월 임금 총액</dt><dd id="calc-total3">—</dd></div>
+          <div><dt>1일 평균임금</dt><dd id="calc-avg">—</dd></div>
+        </dl>
+        <div class="calc-amount" id="calcAmountBox">
+          <span>예상 퇴직금</span>
+          <strong id="calc-amount" class="num">—</strong>
+          <small id="calc-formula">—</small>
+        </div>
+      </div>
+
+      <p class="calc-warn" id="calcWarn"><b>⚠️ 간이 추정치 · 실제 정산은 근로계약서·노무사 기준 확인</b>이 꼭 필요해요. 상여금·연차수당 포함 여부, 평균임금 산정 기간(휴업·대기 기간 등), 통상임금과의 차이에 따라 달라질 수 있어요.</p>
+    </article>
+
+    <article class="card" id="accrualCard">
+      <div class="card-head">
+        <h2>직원별 퇴직금 추계</h2>
+        <span class="count" id="accrualAsOf">2026-12-27 기준 · 샘플</span>
+      </div>
+      <ul class="accrual-list" id="accrualList"></ul>
+      <p class="table-note">기준일(2026-12-27)에 퇴사한다고 가정한 간이 추계예요. 1년 미만은 지급 대상이 아니어서 ₩0으로 표시해요.</p>
+    </article>
+
+    <article class="card info-card" id="sevInfo">
+      <h3>퇴직금 계산 메모</h3>
+      <ul class="bullets">
+        <li>지급 대상: 계속 근로 <b>1년(365일) 이상</b></li>
+        <li>퇴직금 = <b>1일 평균임금 × 30일 × (재직일수 ÷ 365)</b></li>
+        <li>1일 평균임금 = 최근 3개월 임금 총액 ÷ 최근 3개월 일수</li>
+        <li>재직일수 = (퇴사일 − 입사일) + 1 (입사일·퇴사일 포함)</li>
+        <li>월급으로 입력하면 최근 3개월 총액 = 월급 × 3으로 단순 가정해요.</li>
+      </ul>
+    </article>
+  </section>
+
+  <footer class="foot" id="foot">
+    <p>해볼락 인사 · v0.1 · hr.haebollag.com (GitHub Pages) · 샘플 체험 모드(가상 샘플만 · 실데이터 미연결)</p>
+    <p>관리자: 백승열 · 이산하 · 2단계에서 Google Workspace 로그인 + 2단계 인증 연동 예정</p>
+    <button id="installBtn" class="install" type="button" hidden>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      홈 화면에 추가
+    </button>
+  </footer>
+</div>
+
+<!-- 계약서 자리 추가(모의) 바텀시트 -->
+<div class="sheet-backdrop" id="ctBackdrop" hidden></div>
+<div class="sheet" id="ctSheet" role="dialog" aria-modal="true" aria-labelledby="ctSheetTitle" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="ctSheetTitle">계약서 자리 추가 (모의)</h2>
+    <button class="sheet-close" type="button" id="ctCancel2" aria-label="닫기">✕</button>
+  </div>
+  <form id="ctForm" novalidate>
+    <div class="form-grid">
+      <label class="field span2"><span>직원</span><select id="nc-emp"></select></label>
+      <label class="field span2"><span>계약서 이름 (파일 자리)</span><input id="nc-name" maxlength="70" placeholder="예: 근로계약서_최하늘(샘플)_2027-01-01.pdf" autocomplete="off"></label>
+      <label class="field"><span>상태</span>
+        <select id="nc-status">
+          <option value="pending" selected>미확정</option>
+          <option value="valid">유효본</option>
+          <option value="past">과거·참고용</option>
+        </select>
+      </label>
+      <label class="field"><span>메모 (선택)</span><input id="nc-note" maxlength="60" placeholder="예: 체결일 2027-01-01 · 직접 확인 후" autocomplete="off"></label>
+    </div>
+    <p class="table-note" style="margin-top:8px">실제 파일은 붙지 않아요 — 자리만 만들어요. 상태는 언제든 직접 바꿀 수 있어요.</p>
+    <p class="form-error" id="ctError" role="alert" hidden></p>
+    <div class="sheet-actions">
+      <button class="btn ghost" type="button" id="ctCancel">취소</button>
+      <button class="btn primary" type="submit" id="ctSubmit">자리 만들기</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="ig-backdrop" id="installGuide" hidden>
+  <div class="ig-sheet" role="dialog" aria-modal="true" aria-labelledby="ig-title">
+    <button type="button" class="ig-x" data-ig-close aria-label="닫기">✕</button>
+    <h2 id="ig-title">홈 화면에 추가해서 앱처럼 쓰기</h2>
+    <p class="ig-lead" id="ig-lead">아이폰 사파리에서는 아래 두 단계면 돼요.</p>
+    <p class="ig-kakao" id="ig-kakao" hidden></p>
+    <ol class="ig-steps">
+      <li><span class="ig-num">1</span><div><b id="ig-step1"></b><span class="ig-sub" id="ig-step1sub"></span></div></li>
+      <li><span class="ig-num">2</span><div><b id="ig-step2"></b><span class="ig-sub" id="ig-step2sub"></span></div></li>
+    </ol>
+    <p class="ig-note" id="ig-note">안내가 다르게 보이면 브라우저 메뉴의 ‘홈 화면에 추가·앱 설치’를 찾아 주세요.</p>
+    <div class="ig-actions">
+      <button type="button" class="ig-never" id="ig-never">다시 보지 않기</button>
+      <button type="button" class="ig-ok" data-ig-close>확인했어요</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   해볼락 인사 — 샘플 체험 모드 · hr.haebollag.com (모든 값은 100% 가상 샘플)
+   실데이터 0건 · 외부 요청 0건 · 인사 데이터 저장 없음(브라우저 메모리)
+   ========================================================= */
+const SAMPLE_TODAY = '2026-12-27';
+
+/* ---------- 2026년 4대 보험 요율 (샘플 요율표 — 연도별로 갱신) ---------- */
+const RATES = {
+  penEmployee: 475 / 10000,        // 국민연금 근로자 4.75%
+  penEmployer: 475 / 10000,        // 국민연금 사업주 4.75%
+  penMin: 410000, penMax: 6590000, // 기준소득월액 하한·상한 (2026.7~2027.6)
+  health: 3595 / 100000,           // 건강보험 각 3.595% (총 7.19%)
+  careRatio: 9448 / 71900,         // 장기요양 = 각자 건강보험료 × (0.9448 / 7.19)
+  unempEmployee: 90 / 10000,       // 고용보험 실업급여 근로자 0.9%
+  unempEmployer: 115 / 10000,      // 사업주 0.9% + 고용안정·직업능력개발 0.25%
+  industrial: 147 / 10000,         // 산재 (샘플: 전 업종 평균 1.47% · 사업주 전액)
+};
+
+/* ---------- 가상 샘플 직원 4명 (실제 직원 아님) ---------- */
+const EMPLOYEES = [
+  { id:'e1', name:'김민수(샘플)', role:'운영·사업 담당', type:'정규직', join:'2024-03-04', end:'', pay:2700000, tax:79240, leave:{ total:15, used:9, left:6 } },
+  { id:'e2', name:'박지영(샘플)', role:'디자인·제작 담당', type:'정규직', join:'2025-01-06', end:'', pay:2500000, tax:62530, leave:{ total:15, used:12, left:3 } },
+  { id:'e3', name:'이도현(샘플)', role:'보드게임 교육 진행', type:'기간제', join:'2026-01-12', end:'2027-01-11', pay:2200000, tax:37140, leave:{ total:11, used:10, left:1 } },
+  { id:'e4', name:'최하늘(샘플)', role:'사무 지원', type:'기간제', join:'2026-07-01', end:'2026-12-31', pay:1800000, tax:12460, leave:{ total:0, used:0, left:2, note:'기간제 6개월' } },
+];
+const EMP_BY_ID = {};
+EMPLOYEES.forEach(e => { EMP_BY_ID[e.id] = e; });
+
+/* ---------- 가상 샘플 근로계약서 자리 8건 (파일 없음 · 이름 자리만) ---------- */
+const CONTRACTS_SEED = [
+  { id:'c1', empId:'e1', name:'근로계약서_김민수(샘플)_2024-03-04.pdf', status:'valid', signed:'2024-03-04', start:'2024-03-04', end:'', note:'정규직 · 기간 제한 없음' },
+  { id:'c2', empId:'e1', name:'근로계약서_김민수(샘플)_2024-03-04_초안.pdf', status:'past', signed:'', start:'2024-03-04', end:'', note:'서명 전 초안 · 참고용' },
+  { id:'c3', empId:'e2', name:'근로계약서_박지영(샘플)_2025-01-06.pdf', status:'valid', signed:'2025-01-06', start:'2025-01-06', end:'', note:'정규직 · 기간 제한 없음' },
+  { id:'c4', empId:'e2', name:'근로계약서_박지영(샘플)_2024-12-20_수정전.pdf', status:'past', signed:'', start:'2025-01-06', end:'', note:'조건 수정 전 버전 · 참고용' },
+  { id:'c5', empId:'e3', name:'기간제근로계약서_이도현(샘플)_2026-01-12.pdf', status:'valid', signed:'2026-01-12', start:'2026-01-12', end:'2027-01-11', note:'기간제 · 1년 계약' },
+  { id:'c6', empId:'e3', name:'기간제근로계약서_이도현(샘플)_2025-12-29_협의용.pdf', status:'past', signed:'', start:'2026-01-12', end:'2026-12-31', note:'협의 중 버전 · 참고용' },
+  { id:'c7', empId:'e4', name:'근로계약서_최하늘(샘플)_2026-07-01_초안.pdf', status:'pending', signed:'', start:'2026-07-01', end:'2026-12-31', note:'파일 여러 개 중 어느 것이 최종인지 직접 확인 필요' },
+  { id:'c8', empId:'e4', name:'근로계약서_최하늘(샘플)_2026-07-01_수정.pdf', status:'pending', signed:'', start:'2026-07-01', end:'2026-12-31', note:'파일 여러 개 중 어느 것이 최종인지 직접 확인 필요' },
+];
+
+const LEAVES_SEED = [
+  '김민수(샘플) · 연차 15일 중 9일 사용 → 잔여 6일',
+  '박지영(샘플) · 연차 15일 중 12일 사용 → 잔여 3일',
+  '이도현(샘플) · 연차 11일 중 10일 사용 → 잔여 1일',
+  '최하늘(샘플) · 기간제 6개월 · 연차 잔여 2일',
+];
+
+let contracts = CONTRACTS_SEED.map(c => ({ ...c }));
+let leaveMemos = LEAVES_SEED.slice();
+let contractSeq = 8;
+
+const state = { tab:'summary', month:'2026-12', insEmp:'ALL', ctFilter:'ALL', calcMode:'monthly' };
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fl10 = n => Math.floor(n / 10) * 10;
+function fmtWon(n){ const v = Math.round(Number(n) || 0); return (v < 0 ? '−' : '') + '₩' + Math.abs(v).toLocaleString('ko-KR'); }
+function fmtNum(n){ return (Number(n) || 0).toLocaleString('ko-KR'); }
+function pad2(n){ return String(n).padStart(2, '0'); }
+
+function parseDate(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return dt;
+}
+function dayDiff(a, b){ return Math.round((b.getTime() - a.getTime()) / 86400000); }
+function addDays(dt, n){ return new Date(dt.getTime() + n * 86400000); }
+function addMonths(dt, n){
+  const y = dt.getUTCFullYear(), m = dt.getUTCMonth() + n, day = dt.getUTCDate();
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m, Math.min(day, last)));
+}
+function isoOf(dt){ return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate()); }
+function ymdText(from, to){
+  let y = to.getUTCFullYear() - from.getUTCFullYear();
+  let m = to.getUTCMonth() - from.getUTCMonth();
+  let d = to.getUTCDate() - from.getUTCDate();
+  if (d < 0) { m -= 1; d += new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth(), 0)).getUTCDate(); }
+  if (m < 0) { y -= 1; m += 12; }
+  const parts = [];
+  if (y > 0) parts.push(y + '년');
+  if (m > 0 || y > 0) parts.push(m + '개월');
+  parts.push(d + '일');
+  return parts.join(' ');
+}
+
+/* ---------- 계산: 4대 보험 (2026 요율 · 10원 미만 절사) ---------- */
+function calcInsurance(pay){
+  const p = Math.max(0, Number(pay) || 0);
+  const penBase = Math.min(Math.max(Math.floor(p / 1000) * 1000, RATES.penMin), RATES.penMax);
+  const penE = fl10(penBase * 475 / 10000), penR = fl10(penBase * 475 / 10000);
+  const heE = fl10(p * 3595 / 100000), heR = fl10(p * 3595 / 100000);
+  const careE = fl10(heE * 9448 / 71900), careR = fl10(heR * 9448 / 71900);
+  const unE = fl10(p * 90 / 10000), unR = fl10(p * 115 / 10000);
+  const indR = fl10(p * 147 / 10000);
+  return [
+    { key:'pen', name:'국민연금', employee:penE, employer:penR },
+    { key:'health', name:'건강보험', employee:heE, employer:heR },
+    { key:'care', name:'장기요양', employee:careE, employer:careR },
+    { key:'unemp', name:'고용보험', employee:unE, employer:unR },
+    { key:'ind', name:'산재보험', employee:0, employer:indR },
+  ];
+}
+function sumInsurance(rows){
+  const t = { employee:0, employer:0 };
+  rows.forEach(r => { t.employee += r.employee; t.employer += r.employer; });
+  t.total = t.employee + t.employer;
+  return t;
+}
+function localTax(incomeTax){ return Math.floor((Number(incomeTax) || 0) * 0.1); }
+
+/* ---------- 계산: 퇴직금 (간이 추정) ---------- */
+function calcSeverance(join, leave, last3){
+  const start = addDays(addMonths(leave, -3), 1);
+  const days3 = dayDiff(start, leave) + 1;
+  const total3 = Math.max(0, Number(last3) || 0);
+  const avg = Math.floor(total3 / days3);
+  const days = dayDiff(join, leave) + 1;
+  const eligible = days >= 365;
+  const amount = eligible ? Math.floor(avg * 30 * days / 365) : 0;
+  return { start, days3, total3, avg, days, eligible, amount, span: ymdText(join, leave) };
+}
+
+/* ---------- 데이터 파생 ---------- */
+function activeMonthPay(){
+  return EMPLOYEES.map(e => ({ emp:e, gross:e.pay, ins:calcInsurance(e.pay), tax:e.tax, local:localTax(e.tax) }));
+}
+function pendingCount(){ return contracts.filter(c => c.status === 'pending').length; }
+function accrualFor(emp, baseIso){
+  const leave = parseDate(baseIso), join = parseDate(emp.join);
+  return calcSeverance(join, leave, emp.pay * 3);
+}
+
+/* ---------- 렌더: 요약 ---------- */
+function renderSummary(){
+  const pay = activeMonthPay();
+  const insAll = sumInsurance(pay.flatMap(p => p.ins));
+  const totalPay = pay.reduce((s, p) => s + p.gross, 0);
+  const regular = EMPLOYEES.filter(e => e.type === '정규직').length;
+  const temp = EMPLOYEES.length - regular;
+  const today = parseDate(SAMPLE_TODAY);
+  let accrTotal = 0, accrCount = 0;
+  EMPLOYEES.forEach(e => { const a = accrualFor(e, SAMPLE_TODAY); if (a.eligible) { accrTotal += a.amount; accrCount += 1; } });
+
+  const setStat = (id, value, sub) => {
+    const el = $(id);
+    el.querySelector('.stat-value').textContent = value;
+    el.querySelector('.stat-sub').textContent = sub;
+  };
+  setStat('stat-headcount', EMPLOYEES.length + '명', '정규직 ' + regular + '명 · 기간제 ' + temp + '명 · 기준일 ' + SAMPLE_TODAY);
+  setStat('stat-payroll', fmtWon(totalPay), '2026년 12월 지급액 합계 (샘플)');
+  setStat('stat-insurance', fmtWon(insAll.total), '근로자 ' + fmtWon(insAll.employee) + ' + 사업주 ' + fmtWon(insAll.employer));
+  setStat('stat-severance', fmtWon(accrTotal), '1년 이상 ' + accrCount + '명 추계 · ' + SAMPLE_TODAY + ' 기준');
+
+  const dday = iso => dayDiff(today, parseDate(iso));
+  const alerts = [];
+  const e4 = EMP_BY_ID.e4, e3 = EMP_BY_ID.e3, e2 = EMP_BY_ID.e2;
+  alerts.push({ lv:'red', ic:'⏳', title:'계약 만료 D-' + dday(e4.end), sub:e4.name + ' · 기간제 ' + e4.end + '까지', dday:'D-' + dday(e4.end) });
+  alerts.push({ lv:'amber', ic:'⏳', title:'계약 만료 D-' + dday(e3.end), sub:e3.name + ' · ' + e3.end + '까지 · 만료일 퇴사 시 근속 365일(퇴직금 대상 경계)', dday:'D-' + dday(e3.end) });
+  const pn = pendingCount();
+  alerts.push({ lv:'yellow', ic:'✍', title:'근로계약서 미확정 ' + pn + '건', sub:'최하늘(샘플) — 파일 버전 확인 후 직접 첨부·확정', dday:'확인 필요' });
+  alerts.push({ lv:'green', ic:'🎉', title:'근속 2주년 D-' + dday('2027-01-06'), sub:e2.name + ' · 2027-01-06', dday:'D-' + dday('2027-01-06') });
+
+  $('alertList').innerHTML = alerts.map(a => `
+    <li class="alert lv-${a.lv}" data-alert="${esc(a.title)}">
+      <span class="alert-ic" aria-hidden="true">${a.ic}</span>
+      <div class="alert-body">
+        <b class="alert-title">${esc(a.title)}</b>
+        <span class="alert-sub">${esc(a.sub)}</span>
+      </div>
+      <span class="alert-dday">${esc(a.dday)}</span>
+    </li>`).join('');
+}
+
+/* ---------- 렌더: 직원·계약 ---------- */
+function ctSummary(empId){
+  const list = contracts.filter(c => c.empId === empId);
+  const v = list.filter(c => c.status === 'valid').length;
+  const p = list.filter(c => c.status === 'pending').length;
+  const past = list.filter(c => c.status === 'past').length;
+  if (p > 0) return { text:'미확정 ' + p + '건', pending:true };
+  const parts = [];
+  if (v > 0) parts.push('유효본 ' + v);
+  if (past > 0) parts.push('참고 ' + past);
+  return { text: parts.join(' · ') || '계약서 없음', pending:false };
+}
+
+function renderEmployees(){
+  const today = parseDate(SAMPLE_TODAY);
+  $('empCount').textContent = EMPLOYEES.length + '명';
+  $('empList').innerHTML = EMPLOYEES.map(e => {
+    const cs = ctSummary(e.id);
+    const join = parseDate(e.join);
+    const span = ymdText(join, today);
+    const endTxt = e.end ? '계약만료 ' + e.end + ' (D-' + dayDiff(today, parseDate(e.end)) + ')' : '기간 제한 없음';
+    return `
+    <li class="emp" data-emp="${e.id}">
+      <div class="emp-top">
+        <div class="emp-id"><b class="emp-name">${esc(e.name)}</b><span class="chip ${e.type === '정규직' ? 'cg-regular' : 'cg-temp'}">${esc(e.type)}</span></div>
+        <span class="emp-ct${cs.pending ? ' has-pending' : ''}">${esc(cs.text)}</span>
+      </div>
+      <p class="emp-role">${esc(e.role)} · 입사 ${esc(e.join)} (근속 ${esc(span)})</p>
+      <p class="emp-meta">월급 <b>${fmtWon(e.pay)}</b> · ${esc(endTxt)} · 연차 잔여 <b>${e.leave.left}일</b></p>
+    </li>`;
+  }).join('');
+}
+
+function ctMetaText(c){
+  const emp = EMP_BY_ID[c.empId];
+  const parts = [emp ? emp.name : c.empId];
+  if (c.signed) parts.push('체결 ' + c.signed);
+  if (c.start) parts.push('기간 ' + c.start + ' ~ ' + (c.end || '계속'));
+  if (c.note) parts.push(c.note);
+  return parts.join(' · ');
+}
+
+const CT_STATUS = { valid:'유효본', past:'과거·참고용', pending:'미확정' };
+
+function renderContracts(){
+  const counts = { ALL: contracts.length, valid:0, past:0, pending:0 };
+  contracts.forEach(c => { counts[c.status] += 1; });
+  document.querySelectorAll('#ctFilter .fchip').forEach(b => {
+    const k = b.dataset.ctfilter;
+    const label = k === 'ALL' ? '전체' : CT_STATUS[k];
+    b.textContent = label + ' ' + counts[k];
+    b.setAttribute('aria-pressed', state.ctFilter === k ? 'true' : 'false');
+  });
+  $('contractCount').textContent = contracts.length + '건';
+
+  const CT_ORDER = { pending:0, valid:1, past:2 };
+  const list = contracts
+    .filter(c => state.ctFilter === 'ALL' || c.status === state.ctFilter)
+    .slice()
+    .sort((a, b) => CT_ORDER[a.status] - CT_ORDER[b.status]);
+  $('ctList').innerHTML = list.map(c => {
+    const isPending = c.status === 'pending';
+    const actions = isPending ? `
+      <div class="ct-actions">
+        <button class="btn primary sm" type="button" data-ct-act="valid" data-ct="${c.id}">유효본으로 확정 (모의)</button>
+        <button class="btn ghost sm" type="button" data-ct-act="past" data-ct="${c.id}">과거·참고용으로 (모의)</button>
+      </div>` : '';
+    const confirmBadge = c.status === 'valid' ? `<span class="badge-confirm">✍ 사용자가 직접 첨부·확정</span>` : '';
+    return `
+    <li class="ct" data-ct="${c.id}" data-status="${c.status}" data-emp="${c.empId}">
+      <div class="ct-top">
+        <span class="ct-file">${esc(c.name)}</span>
+        <span class="badge-status st-${c.status}">${CT_STATUS[c.status]}</span>
+      </div>
+      <p class="ct-meta">${esc(ctMetaText(c))}</p>
+      <div class="ct-badges">${confirmBadge}</div>
+      ${actions}
+    </li>`;
+  }).join('');
+  if (list.length === 0) $('ctList').innerHTML = '<li class="ct" style="text-align:center; color:var(--muted); border-style:dashed"><p class="ct-meta" style="margin:4px 0">이 상태의 계약서가 없어요.</p></li>';
+  renderEmployees();
+}
+
+function renderLeaves(){
+  $('leaveList').innerHTML = leaveMemos.map((m, i) => `<li class="${i >= LEAVES_SEED.length ? 'memo' : ''}">${esc(m)}</li>`).join('');
+}
+
+/* ---------- 렌더: 급여·4대보험 ---------- */
+function monthLabel(m){
+  const [y, mo] = m.split('-');
+  return y + '년 ' + Number(mo) + '월';
+}
+
+function renderPayroll(){
+  const pay = activeMonthPay();
+  const totGross = pay.reduce((s, p) => s + p.gross, 0);
+  let totInsE = 0, totTax = 0, totLocal = 0, totNet = 0;
+  pay.forEach(p => {
+    const ie = sumInsurance(p.ins).employee;
+    totInsE += ie; totTax += p.tax; totLocal += p.local;
+    totNet += p.gross - ie - p.tax - p.local;
+  });
+  const totDeduct = totInsE + totTax + totLocal;
+  $('payrollCount').textContent = pay.length + '명';
+  $('payrollMonthLabel').textContent = monthLabel(state.month) + ' · 샘플';
+  $('pt-gross').textContent = fmtWon(totGross);
+  $('pt-deduct').textContent = fmtWon(totDeduct);
+  $('pt-net').textContent = fmtWon(totNet);
+
+  $('payList').innerHTML = pay.map(p => {
+    const insE = sumInsurance(p.ins).employee;
+    const net = p.gross - insE - p.tax - p.local;
+    return `
+    <li class="pay-row" data-emp="${p.emp.id}">
+      <div class="pay-top">
+        <div class="pay-who"><b class="pay-name">${esc(p.emp.name)}</b><span class="chip ${p.emp.type === '정규직' ? 'cg-regular' : 'cg-temp'}">${esc(p.emp.type)}</span></div>
+        <span class="pay-net"><span>실수령</span><strong class="num pay-net-val">${fmtWon(net)}</strong></span>
+      </div>
+      <dl class="pay-grid">
+        <div><dt>지급액</dt><dd class="num">${fmtWon(p.gross)}</dd></div>
+        <div><dt>4대 보험(근로자)</dt><dd class="num">−${fmtWon(insE)}</dd></div>
+        <div><dt>소득세</dt><dd class="num">−${fmtWon(p.tax)}</dd></div>
+        <div><dt>지방소득세</dt><dd class="num">−${fmtWon(p.local)}</dd></div>
+      </dl>
+    </li>`;
+  }).join('');
+
+  renderInsurance();
+}
+
+function renderInsurance(){
+  const sel = state.insEmp;
+  const rowsBase = sel === 'ALL'
+    ? sumRowsByKey(EMPLOYEES.map(e => calcInsurance(e.pay)))
+    : calcInsurance(EMP_BY_ID[sel].pay);
+  const t = sumInsurance(rowsBase);
+  const cell = v => v === 0 ? '<span class="num zero">—</span>' : '<span class="num">' + fmtNum(v) + '</span>';
+  $('insTable').innerHTML = `
+    <div class="ins-row ins-head" role="row"><span role="columnheader">항목</span><span role="columnheader">근로자</span><span role="columnheader">사업주</span><span role="columnheader">합계</span></div>
+    ${rowsBase.map(r => `<div class="ins-row" role="row" data-key="${r.key}"><span role="cell">${esc(r.name)}</span>${cell(r.employee)}${cell(r.employer)}${cell(r.employee + r.employer)}</div>`).join('')}
+    <div class="ins-row ins-total" role="row" data-key="total"><span role="cell">합계</span><span class="num" data-cell="emp">${fmtNum(t.employee)}</span><span class="num" data-cell="empr">${fmtNum(t.employer)}</span><span class="num" data-cell="all">${fmtNum(t.total)}</span></div>
+    <p class="table-note" style="grid-column:1 / -1">단위: 원 · ${sel === 'ALL' ? '전체 4명 합계' : esc(EMP_BY_ID[sel].name) + ' 1명 기준'} (월 급여 기준 · 샘플)</p>`;
+}
+function sumRowsByKey(rowSets){
+  const keys = ['pen', 'health', 'care', 'unemp', 'ind'];
+  return keys.map(k => {
+    let e = 0, r = 0, name = '';
+    rowSets.forEach(set => { const row = set.find(x => x.key === k); if (row) { e += row.employee; r += row.employer; name = row.name; } });
+    return { key:k, name, employee:e, employer:r };
+  });
+}
+
+/* ---------- 렌더: 퇴직금 ---------- */
+function renderAccrual(){
+  const today = parseDate(SAMPLE_TODAY);
+  $('accrualAsOf').textContent = SAMPLE_TODAY + ' 기준 · 샘플';
+  $('accrualList').innerHTML = EMPLOYEES.map(e => {
+    const a = accrualFor(e, SAMPLE_TODAY);
+    const chip = a.eligible ? '<span class="chip chip-on">대상 ✓</span>' : '<span class="chip chip-off">1년 미만 · 대상 아님</span>';
+    let note = '';
+    if (!a.eligible && e.end) {
+      const atEnd = calcSeverance(parseDate(e.join), parseDate(e.end), e.pay * 3);
+      if (atEnd.eligible) note = '계약만료일(' + e.end + ') 퇴사 시 ' + atEnd.days + '일 — 퇴직금 대상 경계';
+    }
+    return `
+    <li class="accrual" data-emp="${e.id}">
+      <div class="accrual-top">
+        <div class="accrual-who"><b class="accrual-name">${esc(e.name)}</b>${chip}</div>
+        <span class="accrual-amount num${a.eligible ? '' : ' off'}">${fmtWon(a.amount)}</span>
+      </div>
+      <p class="accrual-meta">근속 <b>${fmtNum(a.days)}일</b>(${esc(ymdText(parseDate(e.join), today))}) · 1일 평균 <b>${fmtWon(a.avg)}</b> · 최근 3개월 ${a.days3}일</p>
+      ${note ? `<p class="accrual-note">${esc(note)}</p>` : ''}
+    </li>`;
+  }).join('');
+}
+
+function setCalcEmpty(){
+  $('calcFlag').textContent = '입력값을 확인해 주세요';
+  $('calcFlag').className = 'calc-flag bad';
+  ['calc-days', 'calc-days3', 'calc-total3', 'calc-avg'].forEach(id => { $(id).textContent = '—'; });
+  $('calc-amount').textContent = '—';
+  $('calc-formula').textContent = '날짜와 임금을 바르게 입력하면 바로 계산돼요.';
+  $('calcAmountBox').classList.add('is-off');
+}
+
+function updateCalc(){
+  const errEl = $('calcError');
+  errEl.hidden = true;
+  const join = parseDate($('calc-join').value);
+  const leave = parseDate($('calc-leave').value);
+  const wage = Number($('calc-wage').value) || 0;
+  let err = '';
+  if (!join || !leave) err = '입사일과 퇴사(예정)일을 모두 입력해 주세요.';
+  else if (leave.getTime() < join.getTime()) err = '퇴사(예정)일이 입사일보다 빨라요. 날짜를 확인해 주세요.';
+  else if (!(wage > 0)) err = '임금을 0보다 큰 금액으로 입력해 주세요.';
+  if (err) { errEl.textContent = err; errEl.hidden = false; setCalcEmpty(); return; }
+
+  const last3 = state.calcMode === 'monthly' ? wage * 3 : wage;
+  const r = calcSeverance(join, leave, last3);
+
+  const flag = $('calcFlag');
+  if (r.eligible) {
+    flag.textContent = '✓ 지급 대상 — 계속 근로 1년 이상 (' + fmtNum(r.days) + '일)';
+    flag.className = 'calc-flag';
+  } else {
+    flag.textContent = '지급 대상 아님 — 근속 365일 미만 (' + fmtNum(r.days) + '일)';
+    flag.className = 'calc-flag bad';
+  }
+  $('calc-days').innerHTML = fmtNum(r.days) + '일<small>' + esc(r.span) + '</small>';
+  $('calc-days3').innerHTML = r.days3 + '일<small>' + isoOf(r.start) + ' ~ ' + isoOf(leave) + '</small>';
+  $('calc-total3').textContent = fmtWon(r.total3);
+  $('calc-avg').textContent = fmtWon(r.avg);
+  $('calc-amount').textContent = fmtWon(r.amount);
+  $('calcAmountBox').classList.toggle('is-off', !r.eligible);
+  $('calc-formula').textContent = r.eligible
+    ? fmtWon(r.avg) + ' × 30일 × ' + fmtNum(r.days) + '/365 = ' + fmtWon(r.amount)
+    : '1년(365일) 이상 근로하면 지급 대상이에요 · 지금은 ' + fmtNum(r.days) + '일';
+}
+
+function setCalcMode(mode){
+  if (mode === state.calcMode) return;
+  const w = Number($('calc-wage').value) || 0;
+  state.calcMode = mode;
+  document.querySelectorAll('.seg2 .seg-btn').forEach(b => b.setAttribute('aria-selected', b.dataset.calcmode === mode ? 'true' : 'false'));
+  if (mode === 'lump') {
+    $('calc-wage-label').textContent = '최근 3개월 임금 총액';
+    $('calc-wage').value = w * 3;
+  } else {
+    $('calc-wage-label').textContent = '월급 (세전)';
+    $('calc-wage').value = Math.round(w / 3);
+  }
+  updateCalc();
+}
+
+function applyPreset(empId){
+  const e = EMP_BY_ID[empId];
+  if (!e) return;
+  $('calc-join').value = e.join;
+  $('calc-leave').value = e.end || '2026-12-31';
+  document.querySelectorAll('#calcPresets .preset').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === empId ? 'true' : 'false'));
+  if (state.calcMode !== 'monthly') {
+    state.calcMode = 'monthly';
+    document.querySelectorAll('.seg2 .seg-btn').forEach(b => b.setAttribute('aria-selected', b.dataset.calcmode === 'monthly' ? 'true' : 'false'));
+    $('calc-wage-label').textContent = '월급 (세전)';
+  }
+  $('calc-wage').value = e.pay;
+  updateCalc();
+}
+
+function clearPresetMarks(){
+  document.querySelectorAll('#calcPresets .preset').forEach(b => b.setAttribute('aria-pressed', 'false'));
+}
+
+/* ---------- 탭 ---------- */
+function setTab(tab){
+  state.tab = tab;
+  document.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.classList.toggle('active', on);
+  });
+  ['summary', 'staff', 'payroll', 'severance'].forEach(v => { $('view-' + v).hidden = (v !== tab); });
+  if (tab === 'summary') renderSummary();
+  if (tab === 'staff') { renderContracts(); renderLeaves(); }
+  if (tab === 'payroll') renderPayroll();
+  if (tab === 'severance') { updateCalc(); renderAccrual(); }
+  window.scrollTo(0, 0);
+}
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function toast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* ---------- 계약서 시트(모의) ---------- */
+function openCtSheet(){
+  $('nc-emp').innerHTML = EMPLOYEES.map(e => `<option value="${e.id}">${esc(e.name)} · ${esc(e.type)}</option>`).join('');
+  $('nc-emp').value = 'e4';
+  $('nc-name').value = '';
+  $('nc-note').value = '';
+  $('nc-status').value = 'pending';
+  $('ctError').hidden = true;
+  $('ctSheet').hidden = false;
+  $('ctBackdrop').hidden = false;
+  document.body.classList.add('sheet-open');
+  $('nc-name').focus();
+}
+function closeCtSheet(){
+  $('ctSheet').hidden = true;
+  $('ctBackdrop').hidden = true;
+  document.body.classList.remove('sheet-open');
+}
+function submitContract(e){
+  e.preventDefault();
+  const errEl = $('ctError');
+  errEl.hidden = true;
+  const empId = $('nc-emp').value;
+  const name = $('nc-name').value.trim();
+  const status = $('nc-status').value;
+  const note = $('nc-note').value.trim();
+  if (!name) { errEl.textContent = '계약서 이름(파일 자리)을 입력해 주세요.'; errEl.hidden = false; return; }
+  if (status === 'valid' && contracts.some(c => c.empId === empId && c.status === 'valid')) {
+    errEl.textContent = '이미 유효본이 있어요. 다른 계약서를 먼저 과거·참고용으로 바꿔 주세요.'; errEl.hidden = false; return;
+  }
+  contractSeq += 1;
+  contracts.push({ id:'c' + contractSeq, empId, name, status, signed:'', start:'', end:'', note: note || '직접 추가한 자리 (샘플)' });
+  closeCtSheet();
+  renderContracts();
+  toast('계약서 자리를 추가했어요 (모의 · 실제 파일은 붙지 않아요)');
+}
+
+/* ---------- 이벤트 ---------- */
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (b) setTab(b.dataset.tab);
+});
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-goto]');
+  if (g) setTab(g.dataset.goto);
+});
+
+$('ctFilter').addEventListener('click', e => {
+  const b = e.target.closest('.fchip');
+  if (!b) return;
+  state.ctFilter = b.dataset.ctfilter;
+  renderContracts();
+});
+$('ctList').addEventListener('click', e => {
+  const b = e.target.closest('[data-ct-act]');
+  if (!b) return;
+  const c = contracts.find(x => x.id === b.dataset.ct);
+  if (!c) return;
+  const next = b.dataset.ctAct;
+  if (next === 'valid' && contracts.some(x => x.id !== c.id && x.empId === c.empId && x.status === 'valid')) {
+    toast('이미 유효본이 있는 직원이에요 — 다른 계약서를 먼저 과거·참고용으로 바꿔 주세요');
+    return;
+  }
+  c.status = next;
+  if (next !== 'pending') c.confirmed = true;
+  renderContracts();
+  toast(next === 'valid' ? '유효본으로 확정했어요 (모의 · 실제 파일은 그대로예요)' : '과거·참고용으로 옮겼어요 (모의 · 실제 파일은 그대로예요)');
+});
+$('addContractBtn').addEventListener('click', openCtSheet);
+$('ctCancel').addEventListener('click', closeCtSheet);
+$('ctCancel2').addEventListener('click', closeCtSheet);
+$('ctBackdrop').addEventListener('click', closeCtSheet);
+$('ctForm').addEventListener('submit', submitContract);
+
+$('leaveForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = $('leaveInput');
+  const v = input.value.trim();
+  if (!v) return;
+  leaveMemos.push('메모 · ' + v);
+  input.value = '';
+  renderLeaves();
+  toast('연차·휴가 메모를 추가했어요 (이 화면에만 남아요)');
+});
+
+$('monthSelect').addEventListener('change', () => { state.month = $('monthSelect').value; renderPayroll(); });
+$('insEmp').addEventListener('change', () => { state.insEmp = $('insEmp').value; renderInsurance(); });
+
+$('calcPresets').addEventListener('click', e => {
+  const b = e.target.closest('.preset');
+  if (b) applyPreset(b.dataset.preset);
+});
+document.querySelector('.seg.seg2').addEventListener('click', e => {
+  const b = e.target.closest('.seg-btn');
+  if (b) setCalcMode(b.dataset.calcmode);
+});
+['calc-join', 'calc-leave', 'calc-wage'].forEach(id => $(id).addEventListener('input', () => { clearPresetMarks(); updateCalc(); }));
+$('calcForm').addEventListener('submit', e => e.preventDefault());
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('ctSheet').hidden) closeCtSheet();
+});
+
+/* ---------- boot ---------- */
+renderSummary();
+renderContracts();
+renderLeaves();
+renderPayroll();
+updateCalc();
+renderAccrual();
+setTab('summary');
+
+/* ---------- 홈 화면에 추가(앱 설치) — 버튼 + 플랫폼별 2컷 안내 ---------- */
+(function(){
+  var btn = document.getElementById('installBtn');
+  var guide = document.getElementById('installGuide');
+  if (!guide) return;
+  var DISMISS_KEY = 'haebollag-hr-install-dismissed';
+  var deferred = null;
+  var accepted = false;
+
+  function $(id){ return document.getElementById(id); }
+  function setText(id, t){ var n = $(id); if (n) n.textContent = t; }
+  function isStandalone(){
+    try{
+      if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.matchMedia('(display-mode: minimal-ui)').matches)) return true;
+      if (window.navigator && window.navigator.standalone === true) return true;
+    }catch(e){}
+    return false;
+  }
+  function isDismissed(){
+    try{ return localStorage.getItem(DISMISS_KEY) === '1'; }catch(e){ return false; }
+  }
+  function detect(){
+    var nav = window.navigator || {};
+    var ua = nav.userAgent || '';
+    var ios = /iphone|ipad|ipod/i.test(ua) || (nav.platform === 'MacIntel' && (nav.maxTouchPoints || 0) > 1);
+    var android = /android/i.test(ua);
+    return {
+      ios: ios, android: android,
+      kakao: /kakaotalk/i.test(ua),
+      samsung: /samsungbrowser/i.test(ua),
+      iosChrome: ios && /crios/i.test(ua),
+      iosFirefox: ios && /fxios/i.test(ua)
+    };
+  }
+  function applyGuide(){
+    var d = detect();
+    var lead = '아이폰 사파리에서는 아래 두 단계면 돼요.';
+    var s1 = '공유(□↑) 버튼을 누르세요.';
+    var s1s = '사파리 주소창 근처의 공유 버튼이에요.';
+    var s2 = '메뉴에서 ‘홈 화면에 추가’를 누르세요.';
+    var s2s = '메뉴를 아래로 내리면 있어요. ‘추가’를 누르면 끝!';
+    if (d.ios) {
+      if (d.iosChrome) {
+        lead = '아이폰 크롬에서는 아래 두 단계면 돼요.';
+        s1 = '주소창 옆 공유 버튼을 누르세요.'; s1s = '크롬 주소창 오른쪽의 공유 버튼이에요.';
+        s2 = '메뉴를 아래로 내려 ‘홈 화면에 추가’를 누르세요.'; s2s = '항목이 안 보이면 ‘Safari로 열기’로 연 뒤 추가해도 돼요.';
+      } else if (d.iosFirefox) {
+        lead = '아이폰 파이어폭스에서는 아래 두 단계면 돼요.';
+        s1 = '공유 버튼을 누르세요.'; s1s = '주소창 옆 공유 버튼이에요.';
+        s2 = '‘홈 화면에 추가’를 누르세요.'; s2s = '메뉴를 아래로 내리면 있어요.';
+      }
+    } else if (d.android) {
+      if (d.samsung) {
+        lead = '삼성 인터넷에서는 아래 두 단계면 돼요.';
+        s1 = '오른쪽 위 ≡ 메뉴를 누르세요.'; s1s = '주소창 오른쪽의 세 줄(≡) 메뉴예요.';
+        s2 = '‘홈 화면에 추가’를 누르세요.'; s2s = '‘앱 설치’라고 적혀 있을 수도 있어요.';
+      } else {
+        lead = '안드로이드 크롬·엣지에서는 아래 두 단계면 돼요.';
+        s1 = '오른쪽 위 ⋮ 메뉴를 누르세요.'; s1s = '엣지·일부 브라우저는 ≡ 또는 … 로 보여요.';
+        s2 = '‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르세요.'; s2s = '목록을 내리면 있어요.';
+      }
+    } else {
+      lead = 'PC 브라우저에서는 아래 두 단계면 돼요.';
+      s1 = '주소창 오른쪽의 설치 아이콘을 누르세요.'; s1s = '아이콘이 없으면 ⋮ 메뉴를 여세요.';
+      s2 = '‘앱 설치’를 누르세요.'; s2s = 'Chrome·Edge는 메뉴의 ‘저장 및 공유 → 앱 설치’로도 돼요.';
+    }
+    setText('ig-lead', lead);
+    setText('ig-step1', s1); setText('ig-step1sub', s1s);
+    setText('ig-step2', s2); setText('ig-step2sub', s2s);
+    var kakao = $('ig-kakao');
+    if (kakao) {
+      if (d.kakao) {
+        kakao.hidden = false;
+        kakao.textContent = d.ios
+          ? '카카오톡 안에서 여셨다면 오른쪽 위 ⋯ 메뉴 → ‘Safari로 열기’를 먼저 눌러 주세요.'
+          : '카카오톡 안에서 여셨다면 오른쪽 위 ⋯ 메뉴 → ‘Chrome으로 열기’(또는 ‘다른 브라우저로 열기’)를 먼저 눌러 주세요.';
+      } else kakao.hidden = true;
+    }
+  }
+  function openGuide(){
+    applyGuide();
+    guide.hidden = false;
+    var ok = guide.querySelector('.ig-ok');
+    if (ok && ok.focus) { try { ok.focus(); } catch (e) {} }
+  }
+  function closeGuide(){ guide.hidden = true; }
+  function refresh(){
+    var show = !isStandalone() && !accepted && (!!deferred || !isDismissed());
+    if (btn) btn.hidden = !show;
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    if (e && e.preventDefault) e.preventDefault();
+    deferred = e;
+    refresh();
+  });
+  window.addEventListener('appinstalled', function(){
+    deferred = null; accepted = true; closeGuide(); refresh();
+  });
+  if (btn) btn.addEventListener('click', function(){
+    if (deferred && typeof deferred.prompt === 'function') {
+      var p = deferred; deferred = null;
+      try {
+        var r = p.prompt();
+        if (r && typeof r.catch === 'function') r.catch(function(){});
+        var c = p.userChoice;
+        if (c && typeof c.then === 'function') {
+          c.then(function(ch){ if (ch && ch.outcome === 'accepted') accepted = true; refresh(); }, function(){ refresh(); });
+        } else refresh();
+      } catch (err) { refresh(); openGuide(); }
+    } else {
+      openGuide();
+    }
+  });
+  guide.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.closest && t.closest('[data-ig-close]')) closeGuide();
+    else if (t === guide) closeGuide();
+  });
+  var never = document.getElementById('ig-never');
+  if (never) never.addEventListener('click', function(){
+    try{ localStorage.setItem(DISMISS_KEY, '1'); }catch(e){}
+    closeGuide(); refresh();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !guide.hidden) closeGuide();
+  });
+  try {
+    var mq = window.matchMedia && window.matchMedia('(display-mode: standalone)');
+    if (mq && mq.addEventListener) mq.addEventListener('change', refresh);
+    else if (mq && mq.addListener) mq.addListener(refresh);
+  } catch (e) {}
+  refresh();
+})();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

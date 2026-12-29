@@ -956,6 +956,7 @@ function hideGate(){
 }
 function setLiveHeader(){
   const badge = $('sampleBadge');
+  $('sampleNote').hidden = false;
   if (LIVE.mode === 'TEST') { badge.textContent = '테스트 모드 · 테스트 시트'; badge.className = 'badge sample'; }
   else { badge.textContent = '실서비스 연결됨 · 운영 데이터'; badge.className = 'badge live'; }
   const total = LIVE.employees.length + LIVE.contracts.length + LIVE.payroll.length + LIVE.leaves.length;
@@ -1580,6 +1581,9 @@ async function boot(){
     hideGate();
   } catch (err) {
     const code = err && err.code;
+    $('sampleBadge').textContent = code === 'FORBIDDEN' ? '실서비스 · 접근 불가' : '실서비스 · 연결 오류';
+    $('sampleBadge').className = 'badge sample';
+    $('sampleNote').hidden = true;
     if (code === 'UNAUTHORIZED') showGate('Google 로그인이 필요해요', (err.message || '인증이 필요해요.') + ' 페이지를 새로고침해 주세요.', true);
     else if (code === 'FORBIDDEN') showGate('이 계정은 해볼락 인사를 볼 수 없어요', (err.message || '') + '\n관리자(백승열 · 이산하) 계정으로 로그인해 주세요.', true);
     else showGate('인사 데이터를 불러오지 못했어요', (err && err.message) || '잠시 뒤 다시 시도해 주세요.', true);

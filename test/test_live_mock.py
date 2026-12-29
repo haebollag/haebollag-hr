@@ -304,6 +304,7 @@ def main():
         check('C2 FORBIDDEN 안내 문구 · 다시 시도 버튼', 'blocked@example.com' in g and page.eval_on_selector('#gateRetry', 'el => el.hidden') is False, g[:200])
         check('C3 게이트 중 탭 숨김', page.eval_on_selector('.tabs', 'el => getComputedStyle(el).display') == 'none', page.eval_on_selector('.tabs', 'el => getComputedStyle(el).display'))
         check('C4 가로 넘침 0 (게이트 · 390)', overflow(page) == 0, overflow(page))
+        check('C5 FORBIDDEN 시 배지 = 실서비스 · 접근 불가 · 안내 숨김', '접근 불가' in visible_text(page, '#sampleBadge') and page.eval_on_selector('#sampleNote', 'el => el.hidden') is True, visible_text(page, '#sampleBadge'))
         ctx.close()
 
         # ---------- D. sanha@ (계약서 확정 권한 없음) ----------

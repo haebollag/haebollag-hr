@@ -67,8 +67,9 @@ PASS C1 FORBIDDEN 게이트 제목
 PASS C2 FORBIDDEN 안내 문구 · 다시 시도 버튼
 PASS C3 게이트 중 탭 숨김
 PASS C4 가로 넘침 0 (게이트 · 390)
+PASS C5 FORBIDDEN 시 배지 = 실서비스 · 접근 불가 · 안내 숨김
 PASS D1 확정 버튼 없음 · 안내 문구
 PASS D2 자리 추가 상태 = 미확정만
 PASS E1 UNAUTHORIZED 게이트
 
-=== HR LIVE-MOCK (index.html /api 모드): 72 PASS / 0 FAIL ===
+=== HR LIVE-MOCK (index.html /api 모드): 73 PASS / 0 FAIL ===

@@ -1,0 +1,74 @@
+PASS A1 /api me · getAll 호출
+PASS A2 배지 = 실서비스 연결됨
+PASS A3 안내 = 0건 입력 안내
+PASS A4 요약 재직 0명
+PASS A5 요약 급여 ₩0
+PASS A6 알림 없음 안내
+PASS A7 기준일 = 2026-12-29 (KST)
+PASS A8 가로 넘침 0 (요약 · 390)
+PASS A9 직원 빈 안내
+PASS A10 계약서 빈 안내
+PASS A11 연차메모 빈 안내
+PASS A12 직원 없을 때 자리 추가 → 안내 토스트
+PASS A12b 자리 추가 시트 안 열림 · 안내
+PASS A13 가로 넘침 0 (직원·계약 · 390)
+PASS A14 급여대장 빈 안내
+PASS A15 월 선택 = 이번 달 1개
+PASS A16 4대보험 직원 없음 안내
+PASS A17 요율 안내 = 2026 샘플 폴백
+PASS A18 4대보험 선택 = 전체 0명
+PASS A19 가로 넘침 0 (급여 · 390)
+PASS A20 퇴직금 추계 빈 안내
+PASS A21 프리셋 없음
+PASS A22 계산기 빈 입력 안내
+PASS A23 계산기 계산 동작 (가상 270만 · 1년 이상)
+PASS A24 가로 넘침 0 (퇴직금 · 390)
+PASS A25 콘솔·페이지 오류 0
+PASS A26 외부 요청 0 (로컬·/api 만)
+PASS A27 PC 1280 가로 넘침 0
+PASS B1 배지·안내 = 연결됨 · 백승열님
+PASS B2 재직 2명 (정규 1 · 기간제 1)
+PASS B3 이번 달 급여 = 급여대장 합계 ₩4,500,000
+PASS B4 4대보험 합계 > 0
+PASS B5 퇴직금 추계 > 0 (1년 이상 1명)
+PASS B6 알림: 계약 만료 D-2 · 미확정 2건
+PASS B7 가로 넘침 0 (요약 · 390)
+PASS B8 직원 카드 2명
+PASS B8b 직원 카드 — 미확정 표시·연차 잔여
+PASS B9 계약서 3건 · 상태 배지
+PASS B10 정렬 = 미확정 먼저
+PASS B11 유효본 확정 배지
+PASS B12 연차메모 1건
+PASS B13 가로 넘침 0 (직원·계약 · 390)
+PASS B14 이미 유효본 → API 호출 0 · 안내 토스트
+PASS B15 유효본 확정 → updateContract {id:c3,status:valid}
+PASS B16 확정 후 배지·토스트
+PASS B16b 확정 후 c3 = 유효본
+PASS B17 자리 추가 시트 — 직원 옵션 e1,e2 · 상태 3종
+PASS B18 자리 추가 → createContract 호출
+PASS B19 추가 후 목록 4건 · 시트 닫힘
+PASS B20 메모 추가 → createLeaveMemo 호출
+PASS B21 추가 후 메모 2건 · 입력 비움
+PASS B22 급여대장 2명 · 실수령 · 이름
+PASS B23 급여 합계 ₩4,500,000 · 실수령 합계
+PASS B24 월 라벨 2026년 12월 (이번 달)
+PASS B25 4대보험 표 — 전체 2명 · 국민연금 5%
+PASS B25b 요율 안내 = 2027년 요율 기준
+PASS B26 4대보험 개인 선택 = 가상직원A 1명 기준
+PASS B27 가로 넘침 0 (급여 · 390)
+PASS B28 퇴직금 추계 2명 · 대상/미대상
+PASS B29 프리셋 2명
+PASS B30 프리셋 e2 → 입사일·퇴사일·월급 채움
+PASS B31 e2 = 1년 미만 지급 대상 아님
+PASS B32 가로 넘침 0 (퇴직금 · 390)
+PASS B33 콘솔·페이지 오류 0
+PASS B34 외부 요청 0
+PASS C1 FORBIDDEN 게이트 제목
+PASS C2 FORBIDDEN 안내 문구 · 다시 시도 버튼
+PASS C3 게이트 중 탭 숨김
+PASS C4 가로 넘침 0 (게이트 · 390)
+PASS D1 확정 버튼 없음 · 안내 문구
+PASS D2 자리 추가 상태 = 미확정만
+PASS E1 UNAUTHORIZED 게이트
+
+=== HR LIVE-MOCK (index.html /api 모드): 72 PASS / 0 FAIL ===

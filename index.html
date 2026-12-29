@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>해볼락 인사 · hr.haebollag.com</title>
-<meta name="description" content="해볼락(지역청년문화 사회적협동조합) 인사 관리 앱 — 요약 · 직원·계약 · 급여·4대보험 · 퇴직금 계산기 · 샘플 체험 모드(가상 샘플만 · 실데이터 미연결)">
+<meta name="description" content="해볼락(지역청년문화 사회적협동조합) 인사 관리 앱 — 요약 · 직원·계약 · 급여·4대보험 · 퇴직금 계산기 · 실서비스 (2027년_해볼락_인사원장)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#f6efe2" media="(prefers-color-scheme: light)">
@@ -422,13 +422,36 @@ details.details[open] > summary::after{content:"▴"}
 .ig-never{flex:none; border:0; background:transparent; color:var(--muted); font-size:12.5px; font-weight:600; text-decoration:underline; text-underline-offset:2px; padding:10px 4px; cursor:pointer; font-family:inherit}
 .ig-ok{flex:1; min-height:48px; border:0; border-radius:13px; background:var(--accent); color:var(--accent-ink); font-size:15px; font-weight:700; cursor:pointer; font-family:inherit}
 .ig-x:focus-visible,.ig-never:focus-visible,.ig-ok:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(47,125,135,.45)}
+
+/* ── 실서비스(/api) 추가 스타일 ── */
+.badge.live{background:var(--sage-bg); color:var(--sage-ink); border:1px solid var(--sage)}
+.live-note{margin:10px 2px 0; padding:8px 11px; border-radius:12px; background:var(--sage-bg); color:var(--sage-ink);
+  font-size:11.5px; font-weight:650; line-height:1.45; word-break:keep-all; border:1px solid transparent}
+.live-note b{font-weight:800}
+.live-note.empty{background:var(--amber-bg); color:var(--amber); border:1px dashed var(--amber)}
+.gate{margin:14px 2px 0; padding:18px 16px; border-radius:16px; background:var(--surface); border:1px solid var(--line);
+  box-shadow:var(--shadow); text-align:center}
+.gate h2{margin:0 0 6px; font-size:16px; font-weight:800; color:var(--ink)}
+.gate p{margin:0; font-size:12.5px; font-weight:600; color:var(--muted); line-height:1.6; white-space:pre-line; word-break:keep-all}
+.gate.err{border-color:var(--danger); background:var(--danger-bg)}
+.gate.err h2{color:var(--danger)}
+.gate .btn{margin-top:12px}
+.empty-box{list-style:none; padding:14px 12px; border-radius:14px; border:1px dashed var(--line-2); background:var(--surface2);
+  font-size:12px; font-weight:600; color:var(--muted); line-height:1.65; word-break:keep-all; text-align:center}
+.empty-box b{color:var(--ink-2); font-weight:800}
+.leave-list li.empty-li{border-style:dashed; color:var(--muted); font-weight:600}
+.leave-meta{margin-left:6px; font-size:10.5px; font-weight:600; color:var(--muted)}
+.ct-lock{margin:8px 0 0; font-size:11px; font-weight:650; color:var(--muted)}
+.ct-confirm-meta{margin-left:4px; font-size:10.5px; font-weight:650; color:var(--muted)}
+.ct-link{margin-left:4px; font-size:11px; font-weight:750; color:var(--teal-ink); text-decoration:underline}
+.pay-list .empty-box, .accrual-list .empty-box, .emp-list .empty-box{margin-top:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topline">
     <a class="back" id="backLink" href="https://work.haebollag.com">‹ 업무 포털</a>
-    <span class="proto-tag" id="protoTag">샘플 체험 모드 · v0.1</span>
+    <span class="proto-tag" id="protoTag">실서비스 · v0.2</span>
   </div>
 
   <header class="hero">
@@ -448,11 +471,16 @@ details.details[open] > summary::after{content:"▴"}
 
   <div class="controls">
     <div class="badges">
-      <span class="badge admin" id="adminBadge" title="관리자 2명: 백승열 · 이산하 (2단계에서 Google Workspace 로그인 + 2단계 인증 연동 예정)">👤 관리자: 백승열 · 이산하</span>
-      <span class="badge sample" id="sampleBadge">샘플 체험 모드 · 실데이터 미연결</span>
+      <span class="badge admin" id="adminBadge" title="관리자 2명: 백승열 · 이산하 (Cloudflare Access Google 로그인)">👤 관리자: 백승열 · 이산하</span>
+      <span class="badge sample" id="sampleBadge">불러오는 중…</span>
     </div>
   </div>
-  <p class="sample-note" id="sampleNote" title="실제 직원 정보 아님 · 실데이터 미연결(가상 샘플만)">샘플 체험 모드 · 모든 이름·급여·계약서는 <b>가상 샘플</b> · <b>실데이터 미연결</b></p>
+  <p class="live-note" id="sampleNote">실서비스 연결 중…</p>
+  <div class="gate" id="gateBox" hidden>
+    <h2 id="gateTitle">불러오는 중…</h2>
+    <p id="gateMsg"></p>
+    <button class="btn ghost sm" type="button" id="gateRetry" hidden>다시 시도</button>
+  </div>
 
   <nav class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab" type="button" role="tab" id="tab-summary" data-tab="summary" aria-selected="true" aria-controls="view-summary"><span class="tab-ic" aria-hidden="true">📊</span><span>요약</span></button>
@@ -495,7 +523,7 @@ details.details[open] > summary::after{content:"▴"}
       <article class="card" id="alertCard">
         <div class="card-head">
           <h2>근속 · 계약 알림</h2>
-          <span class="count" id="alertAsOf">2026-12-27 기준 · 샘플</span>
+          <span class="count" id="alertAsOf">— 기준</span>
         </div>
         <ul class="alerts" id="alertList"></ul>
       </article>
@@ -503,13 +531,13 @@ details.details[open] > summary::after{content:"▴"}
       <article class="card" id="memoCard">
         <div class="card-head">
           <h2>이 화면에 대한 메모</h2>
-          <span class="count">샘플 체험 모드</span>
+          <span class="count">실서비스</span>
         </div>
         <ul class="note-list">
-          <li>실제 직원 데이터 <b>0건</b> — 화면의 모든 이름·급여·계약서는 <b>가상 샘플</b>이에요.</li>
-          <li><b>관리자: 백승열 · 이산하</b> (2명) · 2단계에서 Google Workspace 로그인 + 2단계 인증 연동 예정</li>
-          <li>근로계약서는 앱이 자동 판단하지 않고, <b>사용자가 직접 첨부·확정</b>한 것만 유효본으로 표시해요.</li>
-          <li>호스팅: <b>GitHub Pages</b> · <code>hr.haebollag.com</code> (샘플 체험 모드 · 정적 UI만 올라가요)</li>
+          <li>실서비스 — <b>2027년_해볼락_인사원장</b>(Google Sheets)을 읽고 씁니다.</li>
+          <li><b>관리자: 백승열 · 이산하</b> (2명) · Cloudflare Access Google 로그인 · 근로계약서 확정은 백승열님 직접</li>
+          <li>근로계약서는 앱이 자동 판단하지 않고, <b>사용자가 직접 확정</b>한 것만 유효본으로 표시해요.</li>
+          <li>개인정보는 원장 시트에만 저장돼요 · 호스팅: Cloudflare Pages · <code>hr.haebollag.com</code></li>
         </ul>
       </article>
     </div>
@@ -520,7 +548,7 @@ details.details[open] > summary::after{content:"▴"}
     <div class="view-head">
       <div>
         <h2>직원·계약 <span class="count" id="empCount">—</span></h2>
-        <p class="view-sub">가상 샘플 직원 목록 · 근로계약서는 여러 버전 중 직접 첨부·확정</p>
+        <p class="view-sub">직원 목록 · 근로계약서는 여러 버전 중 직접 확정 (2027년_해볼락_인사원장)</p>
       </div>
     </div>
 
@@ -531,7 +559,7 @@ details.details[open] > summary::after{content:"▴"}
         <h2>근로계약서 <span class="count" id="contractCount">—</span></h2>
         <button class="btn primary sm" type="button" id="addContractBtn">＋ 계약서 자리 추가</button>
       </div>
-      <p class="contract-note" id="contractNote">계약서 파일은 여러 버전이 섞여 있어 <b>앱이 자동으로 판단하지 않아요.</b> <b>사용자가 직접 첨부·확정</b>한 것만 <b>유효본</b>으로 표시돼요. (지금은 파일 자리만 있는 샘플 화면 · 실제 업로드 없음)</p>
+      <p class="contract-note" id="contractNote">계약서 파일은 여러 버전이 섞여 있어 <b>앱이 자동으로 판단하지 않아요.</b> <b>사용자가 직접 확정</b>한 것만 <b>유효본</b>으로 표시돼요. 실제 계약서 파일은 Drive에 그대로 두고 여기에는 위치(파일 ID·링크)만 적어요.</p>
       <div class="chips" role="group" aria-label="계약서 상태 필터" id="ctFilter">
         <button type="button" class="fchip" data-ctfilter="ALL" aria-pressed="true">전체</button>
         <button type="button" class="fchip" data-ctfilter="valid" aria-pressed="false">유효본</button>
@@ -539,7 +567,7 @@ details.details[open] > summary::after{content:"▴"}
         <button type="button" class="fchip" data-ctfilter="pending" aria-pressed="false">미확정</button>
       </div>
       <ul class="ct-list" id="ctList"></ul>
-      <p class="table-note">파일은 실제로 업로드·연결되지 않아요 — 2단계에서 Google Drive의 근로계약서 목록을 <b>읽기 전용</b>으로 나열하고, 어떤 파일이 유효본인지는 백승열님이 직접 지정합니다.</p>
+      <p class="table-note">파일은 여기서 업로드하지 않아요 — Drive의 근로계약서는 <b>읽기 전용</b>으로 참조하고, 어떤 계약서가 유효본인지는 백승열님이 직접 지정합니다.</p>
     </article>
 
     <article class="card" id="leaveSection">
@@ -547,13 +575,13 @@ details.details[open] > summary::after{content:"▴"}
         <h2>연차·휴가 간이 메모 <span class="count">경량</span></h2>
         <span class="count">출퇴근 체크 없음</span>
       </div>
-      <p class="contract-note" style="background:var(--surface2); color:var(--ink-2); border:1px dashed var(--line-2)">근태는 <b>연차·휴가만 가볍게 메모</b>하는 경량 옵션이에요. 출퇴근 체크·근무시간 집계는 넣지 않아요. (샘플)</p>
+      <p class="contract-note" style="background:var(--surface2); color:var(--ink-2); border:1px dashed var(--line-2)">근태는 <b>연차·휴가만 가볍게 메모</b>하는 경량 옵션이에요. 출퇴근 체크·근무시간 집계는 넣지 않아요.</p>
       <ul class="leave-list" id="leaveList"></ul>
       <form class="leave-form" id="leaveForm" novalidate>
-        <input id="leaveInput" maxlength="60" placeholder="예: 12/30 김민수(샘플) 오전 반차 예정" aria-label="연차·휴가 메모" autocomplete="off">
+        <input id="leaveInput" maxlength="60" placeholder="예: 12/30 오전 반차 예정" aria-label="연차·휴가 메모" autocomplete="off">
         <button class="btn ghost" type="submit" id="leaveAddBtn">메모 추가</button>
       </form>
-      <p class="table-note">여기에 적은 메모는 이 화면(브라우저 메모리)에만 남아요 · 저장·연동 없음</p>
+      <p class="table-note">여기에 적은 메모는 <b>2027년_해볼락_인사원장 → 연차메모 탭</b>에 저장돼요</p>
     </article>
   </section>
 
@@ -562,7 +590,7 @@ details.details[open] > summary::after{content:"▴"}
     <div class="view-head">
       <div>
         <h2>급여·4대보험</h2>
-        <p class="view-sub">월별 급여 대장 · 4대 보험 근로자/사업주 분리 · 원천세 · 실수령액 (샘플)</p>
+        <p class="view-sub">월별 급여 대장 · 4대 보험 근로자/사업주 분리 · 원천세 · 실수령액</p>
       </div>
     </div>
 
@@ -570,9 +598,7 @@ details.details[open] > summary::after{content:"▴"}
       <div class="select-wrap">
         <label class="sr-only" for="monthSelect">월 선택</label>
         <select id="monthSelect" class="year-select" aria-label="월 선택">
-          <option value="2026-12" selected>2026년 12월 (기본)</option>
-          <option value="2026-11">2026년 11월</option>
-          <option value="2026-10">2026년 10월</option>
+          <option value="">불러오는 중…</option>
         </select>
       </div>
     </div>
@@ -588,22 +614,18 @@ details.details[open] > summary::after{content:"▴"}
         <div class="pt pt-net"><span>실수령 합계</span><b class="num" id="pt-net">—</b></div>
       </div>
       <ul class="pay-list" id="payList"></ul>
-      <p class="table-note">지급액 − (4대 보험 근로자 부담 + 소득세 + 지방소득세) = 실수령액 · 모든 금액은 가상 샘플이에요. 월별 대장은 10~12월 샘플 3개월이고 금액 변동은 없는 예시예요.</p>
+      <p class="table-note">지급액 − (4대 보험 근로자 부담 + 소득세 + 지방소득세) = 실수령액 · <b>2027년_해볼락_인사원장 → 급여대장 탭</b>의 월별 기록을 그대로 보여 줘요.</p>
     </article>
 
     <article class="card" id="insuranceCard">
       <div class="card-head">
         <h2>4대 보험 부담 분리</h2>
         <select id="insEmp" class="mini-select" aria-label="직원 선택">
-          <option value="ALL" selected>전체 4명</option>
-          <option value="e1">김민수(샘플)</option>
-          <option value="e2">박지영(샘플)</option>
-          <option value="e3">이도현(샘플)</option>
-          <option value="e4">최하늘(샘플)</option>
+          <option value="ALL" selected>전체 —</option>
         </select>
       </div>
       <div class="ins-table" id="insTable" role="table" aria-label="4대 보험 근로자·사업주 부담"></div>
-      <p class="table-note" id="insRatesNote">2026년 요율 기준(샘플) · 국민연금 9.5%(각 4.75%) · 건강보험 7.19%(각 3.595%) · 장기요양 건강보험료의 13.14% · 고용보험 근로자 0.9% / 사업주 1.15%(실업급여 0.9% + 고용안정·직업능력개발 0.25%) · 산재 1.47%(사업주 전액 · 전 업종 평균값, 실제는 업종별 요율) · 10원 미만 절사.</p>
+      <p class="table-note" id="insRatesNote">보험요율 탭에서 불러오는 중…</p>
     </article>
 
     <details class="card details" id="insSource">
@@ -625,7 +647,7 @@ details.details[open] > summary::after{content:"▴"}
     <div class="view-head">
       <div>
         <h2>퇴직금</h2>
-        <p class="view-sub">입사일 · 퇴사(예정)일 · 임금으로 즉시 계산 (간이 추정 · 샘플)</p>
+        <p class="view-sub">입사일 · 퇴사(예정)일 · 임금으로 즉시 계산 (간이 추정 · 실서비스)</p>
       </div>
     </div>
 
@@ -634,16 +656,11 @@ details.details[open] > summary::after{content:"▴"}
         <h2>퇴직금 계산기</h2>
         <span class="count">간이 추정</span>
       </div>
-      <div class="presets" id="calcPresets" role="group" aria-label="샘플 직원 불러오기">
-        <button type="button" class="preset" data-preset="e1" aria-pressed="false">김민수(샘플)</button>
-        <button type="button" class="preset" data-preset="e2" aria-pressed="false">박지영(샘플)</button>
-        <button type="button" class="preset" data-preset="e3" aria-pressed="false">이도현(샘플)</button>
-        <button type="button" class="preset" data-preset="e4" aria-pressed="false">최하늘(샘플)</button>
-      </div>
+      <div class="presets" id="calcPresets" role="group" aria-label="직원 불러오기"></div>
       <form class="calc-form" id="calcForm" novalidate>
         <div class="form-grid">
-          <label class="field"><span>입사일</span><input type="date" id="calc-join" value="2024-03-04" required></label>
-          <label class="field"><span>퇴사(예정)일</span><input type="date" id="calc-leave" value="2026-12-31" required></label>
+          <label class="field"><span>입사일</span><input type="date" id="calc-join" value="" required></label>
+          <label class="field"><span>퇴사(예정)일</span><input type="date" id="calc-leave" value="" required></label>
           <div class="field span2">
             <span>임금 입력 방식</span>
             <div class="seg seg2" role="tablist" aria-label="임금 입력 방식">
@@ -652,7 +669,7 @@ details.details[open] > summary::after{content:"▴"}
             </div>
           </div>
           <label class="field span2"><span id="calc-wage-label">월급 (세전)</span>
-            <input id="calc-wage" type="number" inputmode="numeric" min="0" step="1000" value="2700000">
+            <input id="calc-wage" type="number" inputmode="numeric" min="0" step="1000" value="" placeholder="예: 2700000">
           </label>
         </div>
         <p class="form-error" id="calcError" role="alert" hidden></p>
@@ -679,10 +696,10 @@ details.details[open] > summary::after{content:"▴"}
     <article class="card" id="accrualCard">
       <div class="card-head">
         <h2>직원별 퇴직금 추계</h2>
-        <span class="count" id="accrualAsOf">2026-12-27 기준 · 샘플</span>
+        <span class="count" id="accrualAsOf">— 기준</span>
       </div>
       <ul class="accrual-list" id="accrualList"></ul>
-      <p class="table-note">기준일(2026-12-27)에 퇴사한다고 가정한 간이 추계예요. 1년 미만은 지급 대상이 아니어서 ₩0으로 표시해요.</p>
+      <p class="table-note">오늘 기준으로 퇴사한다고 가정한 간이 추계예요. 1년 미만은 지급 대상이 아니어서 ₩0으로 표시해요.</p>
     </article>
 
     <article class="card info-card" id="sevInfo">
@@ -698,8 +715,8 @@ details.details[open] > summary::after{content:"▴"}
   </section>
 
   <footer class="foot" id="foot">
-    <p>해볼락 인사 · v0.1 · hr.haebollag.com (GitHub Pages) · 샘플 체험 모드(가상 샘플만 · 실데이터 미연결)</p>
-    <p>관리자: 백승열 · 이산하 · 2단계에서 Google Workspace 로그인 + 2단계 인증 연동 예정</p>
+    <p>해볼락 인사 · v0.2 · hr.haebollag.com (Cloudflare Pages) · 실서비스 · 2027년_해볼락_인사원장</p>
+    <p>관리자: 백승열 · 이산하 · Cloudflare Access Google 로그인</p>
     <button id="installBtn" class="install" type="button" hidden>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
       홈 화면에 추가
@@ -707,18 +724,18 @@ details.details[open] > summary::after{content:"▴"}
   </footer>
 </div>
 
-<!-- 계약서 자리 추가(모의) 바텀시트 -->
+<!-- 계약서 자리 추가 바텀시트 -->
 <div class="sheet-backdrop" id="ctBackdrop" hidden></div>
 <div class="sheet" id="ctSheet" role="dialog" aria-modal="true" aria-labelledby="ctSheetTitle" hidden>
   <div class="sheet-grab" aria-hidden="true"></div>
   <div class="sheet-head">
-    <h2 id="ctSheetTitle">계약서 자리 추가 (모의)</h2>
+    <h2 id="ctSheetTitle">계약서 자리 추가</h2>
     <button class="sheet-close" type="button" id="ctCancel2" aria-label="닫기">✕</button>
   </div>
   <form id="ctForm" novalidate>
     <div class="form-grid">
       <label class="field span2"><span>직원</span><select id="nc-emp"></select></label>
-      <label class="field span2"><span>계약서 이름 (파일 자리)</span><input id="nc-name" maxlength="70" placeholder="예: 근로계약서_최하늘(샘플)_2027-01-01.pdf" autocomplete="off"></label>
+      <label class="field span2"><span>계약서 이름 (파일 자리)</span><input id="nc-name" maxlength="70" placeholder="예: 근로계약서_2027-01-01.pdf" autocomplete="off"></label>
       <label class="field"><span>상태</span>
         <select id="nc-status">
           <option value="pending" selected>미확정</option>
@@ -728,7 +745,7 @@ details.details[open] > summary::after{content:"▴"}
       </label>
       <label class="field"><span>메모 (선택)</span><input id="nc-note" maxlength="60" placeholder="예: 체결일 2027-01-01 · 직접 확인 후" autocomplete="off"></label>
     </div>
-    <p class="table-note" style="margin-top:8px">실제 파일은 붙지 않아요 — 자리만 만들어요. 상태는 언제든 직접 바꿀 수 있어요.</p>
+    <p class="table-note" style="margin-top:8px">실제 파일은 여기서 올리지 않아요 — 자리(이름·상태·메모)만 만들고, 상태는 언제든 직접 바꿀 수 있어요.</p>
     <p class="form-error" id="ctError" role="alert" hidden></p>
     <div class="sheet-actions">
       <button class="btn ghost" type="button" id="ctCancel">취소</button>
@@ -759,57 +776,33 @@ details.details[open] > summary::after{content:"▴"}
 
 <script>
 /* =========================================================
-   해볼락 인사 — 샘플 체험 모드 · hr.haebollag.com (모든 값은 100% 가상 샘플)
-   실데이터 0건 · 외부 요청 0건 · 인사 데이터 저장 없음(브라우저 메모리)
+   해볼락 인사 — 실서비스 (hr.haebollag.com)
+   Cloudflare Access(Google 로그인) → Pages Function /api → Apps Script → 2027년_해볼락_인사원장
+   · 읽기: 직원 · 근로계약서 · 급여대장 · 보험요율 · 연차메모 (6탭)
+   · 쓰기: 근로계약서 자리 추가·상태 확정, 연차·휴가 메모 추가 (관리자만)
+   · 실데이터가 없으면(빈 시트) 각 탭에 입력 안내를 보여 준다.
    ========================================================= */
-const SAMPLE_TODAY = '2026-12-27';
 
-/* ---------- 2026년 4대 보험 요율 (샘플 요율표 — 연도별로 갱신) ---------- */
-const RATES = {
-  penEmployee: 475 / 10000,        // 국민연금 근로자 4.75%
-  penEmployer: 475 / 10000,        // 국민연금 사업주 4.75%
-  penMin: 410000, penMax: 6590000, // 기준소득월액 하한·상한 (2026.7~2027.6)
-  health: 3595 / 100000,           // 건강보험 각 3.595% (총 7.19%)
-  careRatio: 9448 / 71900,         // 장기요양 = 각자 건강보험료 × (0.9448 / 7.19)
-  unempEmployee: 90 / 10000,       // 고용보험 실업급여 근로자 0.9%
-  unempEmployer: 115 / 10000,      // 사업주 0.9% + 고용안정·직업능력개발 0.25%
-  industrial: 147 / 10000,         // 산재 (샘플: 전 업종 평균 1.47% · 사업주 전액)
+/* ---------- 기본 요율 (보험요율 탭에 해당 연도 행이 없을 때만 쓰는 2026 샘플 요율) ---------- */
+const FALLBACK_RATES = {
+  year: 2026,
+  penEmployee: 475 / 10000, penEmployer: 475 / 10000,
+  penMin: 410000, penMax: 6590000,
+  health: 3595 / 100000,
+  careRatio: 9448 / 71900,
+  unempEmployee: 90 / 10000, unempEmployer: 115 / 10000,
+  industrial: 147 / 10000
 };
 
-/* ---------- 가상 샘플 직원 4명 (실제 직원 아님) ---------- */
-const EMPLOYEES = [
-  { id:'e1', name:'김민수(샘플)', role:'운영·사업 담당', type:'정규직', join:'2024-03-04', end:'', pay:2700000, tax:79240, leave:{ total:15, used:9, left:6 } },
-  { id:'e2', name:'박지영(샘플)', role:'디자인·제작 담당', type:'정규직', join:'2025-01-06', end:'', pay:2500000, tax:62530, leave:{ total:15, used:12, left:3 } },
-  { id:'e3', name:'이도현(샘플)', role:'보드게임 교육 진행', type:'기간제', join:'2026-01-12', end:'2027-01-11', pay:2200000, tax:37140, leave:{ total:11, used:10, left:1 } },
-  { id:'e4', name:'최하늘(샘플)', role:'사무 지원', type:'기간제', join:'2026-07-01', end:'2026-12-31', pay:1800000, tax:12460, leave:{ total:0, used:0, left:2, note:'기간제 6개월' } },
-];
-const EMP_BY_ID = {};
-EMPLOYEES.forEach(e => { EMP_BY_ID[e.id] = e; });
+const LIVE = {
+  ready: false, user: null, mode: '', year: 2027, today: '',
+  employees: [], contracts: [], payroll: [], rates: [], leaves: [],
+  canConfirmContract: false, counts: {}
+};
 
-/* ---------- 가상 샘플 근로계약서 자리 8건 (파일 없음 · 이름 자리만) ---------- */
-const CONTRACTS_SEED = [
-  { id:'c1', empId:'e1', name:'근로계약서_김민수(샘플)_2024-03-04.pdf', status:'valid', signed:'2024-03-04', start:'2024-03-04', end:'', note:'정규직 · 기간 제한 없음' },
-  { id:'c2', empId:'e1', name:'근로계약서_김민수(샘플)_2024-03-04_초안.pdf', status:'past', signed:'', start:'2024-03-04', end:'', note:'서명 전 초안 · 참고용' },
-  { id:'c3', empId:'e2', name:'근로계약서_박지영(샘플)_2025-01-06.pdf', status:'valid', signed:'2025-01-06', start:'2025-01-06', end:'', note:'정규직 · 기간 제한 없음' },
-  { id:'c4', empId:'e2', name:'근로계약서_박지영(샘플)_2024-12-20_수정전.pdf', status:'past', signed:'', start:'2025-01-06', end:'', note:'조건 수정 전 버전 · 참고용' },
-  { id:'c5', empId:'e3', name:'기간제근로계약서_이도현(샘플)_2026-01-12.pdf', status:'valid', signed:'2026-01-12', start:'2026-01-12', end:'2027-01-11', note:'기간제 · 1년 계약' },
-  { id:'c6', empId:'e3', name:'기간제근로계약서_이도현(샘플)_2025-12-29_협의용.pdf', status:'past', signed:'', start:'2026-01-12', end:'2026-12-31', note:'협의 중 버전 · 참고용' },
-  { id:'c7', empId:'e4', name:'근로계약서_최하늘(샘플)_2026-07-01_초안.pdf', status:'pending', signed:'', start:'2026-07-01', end:'2026-12-31', note:'파일 여러 개 중 어느 것이 최종인지 직접 확인 필요' },
-  { id:'c8', empId:'e4', name:'근로계약서_최하늘(샘플)_2026-07-01_수정.pdf', status:'pending', signed:'', start:'2026-07-01', end:'2026-12-31', note:'파일 여러 개 중 어느 것이 최종인지 직접 확인 필요' },
-];
+const state = { tab: 'summary', month: '', insEmp: 'ALL', ctFilter: 'ALL', calcMode: 'monthly' };
 
-const LEAVES_SEED = [
-  '김민수(샘플) · 연차 15일 중 9일 사용 → 잔여 6일',
-  '박지영(샘플) · 연차 15일 중 12일 사용 → 잔여 3일',
-  '이도현(샘플) · 연차 11일 중 10일 사용 → 잔여 1일',
-  '최하늘(샘플) · 기간제 6개월 · 연차 잔여 2일',
-];
-
-let contracts = CONTRACTS_SEED.map(c => ({ ...c }));
-let leaveMemos = LEAVES_SEED.slice();
-let contractSeq = 8;
-
-const state = { tab:'summary', month:'2026-12', insEmp:'ALL', ctFilter:'ALL', calcMode:'monthly' };
+const CT_STATUS = { valid: '유효본', past: '과거·참고용', pending: '미확정' };
 
 /* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
@@ -818,6 +811,7 @@ const fl10 = n => Math.floor(n / 10) * 10;
 function fmtWon(n){ const v = Math.round(Number(n) || 0); return (v < 0 ? '−' : '') + '₩' + Math.abs(v).toLocaleString('ko-KR'); }
 function fmtNum(n){ return (Number(n) || 0).toLocaleString('ko-KR'); }
 function pad2(n){ return String(n).padStart(2, '0'); }
+function pct(v){ return String(+(Number(v) * 100).toFixed(3)); }
 
 function parseDate(s){
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
@@ -847,22 +841,75 @@ function ymdText(from, to){
   parts.push(d + '일');
   return parts.join(' ');
 }
+function kstDateOf(iso){
+  const t = Date.parse(iso);
+  if (!isFinite(t)) { const n = new Date(Date.now() + 9 * 3600 * 1000); return n.toISOString().slice(0, 10); }
+  return new Date(t + 9 * 3600 * 1000).toISOString().slice(0, 10);
+}
 
-/* ---------- 계산: 4대 보험 (2026 요율 · 10원 미만 절사) ---------- */
-function calcInsurance(pay){
+/* ---------- API (/api · Cloudflare Pages Function → Apps Script) ---------- */
+async function api(action, payload){
+  let res;
+  try {
+    res = await fetch('/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: action, payload: payload || {} }),
+      cache: 'no-store'
+    });
+  } catch (e) {
+    throw { code: 'CONNECT', message: '백엔드에 연결하지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 시도해 주세요.' };
+  }
+  let j = null;
+  try { j = await res.json(); } catch (e) { j = null; }
+  if (!j || typeof j !== 'object') throw { code: 'RESPONSE', message: '백엔드 응답을 읽지 못했어요. 잠시 뒤 다시 시도해 주세요.' };
+  if (!j.ok) throw (j.error || { code: 'ERROR', message: '요청을 처리하지 못했어요.' });
+  return j.data;
+}
+
+/* ---------- 데이터 파생 ---------- */
+function empById(id){ return LIVE.employees.find(e => e.id === id) || null; }
+function empName(id){ const e = empById(id); return e ? e.name : (id || '—'); }
+function activeRates(){
+  const list = (LIVE.rates || []).slice().sort((a, b) => Number(b.year) - Number(a.year));
+  let hit = list.find(r => Number(r.year) === Number(LIVE.year));
+  if (!hit && list.length) hit = list[0];
+  if (hit && Number(hit.penEmployee) > 0 && Number(hit.health) > 0 && Number(hit.unempEmployee) > 0) {
+    return Object.assign({ fallback: false }, hit);
+  }
+  return Object.assign({ fallback: true }, FALLBACK_RATES, { year: LIVE.year });
+}
+
+/* ---------- 계산: 4대 보험 (보험요율 탭 · 10원 미만 절사) ---------- */
+function calcInsurance(pay, R){
+  R = R || activeRates();
   const p = Math.max(0, Number(pay) || 0);
-  const penBase = Math.min(Math.max(Math.floor(p / 1000) * 1000, RATES.penMin), RATES.penMax);
-  const penE = fl10(penBase * 475 / 10000), penR = fl10(penBase * 475 / 10000);
-  const heE = fl10(p * 3595 / 100000), heR = fl10(p * 3595 / 100000);
-  const careE = fl10(heE * 9448 / 71900), careR = fl10(heR * 9448 / 71900);
-  const unE = fl10(p * 90 / 10000), unR = fl10(p * 115 / 10000);
-  const indR = fl10(p * 147 / 10000);
+  if (p <= 0) return [
+    { key:'pen', name:'국민연금', employee:0, employer:0 },
+    { key:'health', name:'건강보험', employee:0, employer:0 },
+    { key:'care', name:'장기요양', employee:0, employer:0 },
+    { key:'unemp', name:'고용보험', employee:0, employer:0 },
+    { key:'ind', name:'산재보험', employee:0, employer:0 }
+  ];
+  const penMin = Number(R.penMin) || 0, penMax = Number(R.penMax) || 0;
+  let penBase = Math.floor(p / 1000) * 1000;
+  if (penMax > 0) penBase = Math.min(penBase, penMax);
+  penBase = Math.max(penBase, penMin);
+  const penE = fl10(penBase * (Number(R.penEmployee) || 0));
+  const penR = fl10(penBase * (Number(R.penEmployer) || 0));
+  const heE = fl10(p * (Number(R.health) || 0));
+  const heR = fl10(p * (Number(R.health) || 0));
+  const careE = fl10(heE * (Number(R.careRatio) || 0));
+  const careR = fl10(heR * (Number(R.careRatio) || 0));
+  const unE = fl10(p * (Number(R.unempEmployee) || 0));
+  const unR = fl10(p * (Number(R.unempEmployer) || 0));
+  const indR = fl10(p * (Number(R.industrial) || 0));
   return [
     { key:'pen', name:'국민연금', employee:penE, employer:penR },
     { key:'health', name:'건강보험', employee:heE, employer:heR },
     { key:'care', name:'장기요양', employee:careE, employer:careR },
     { key:'unemp', name:'고용보험', employee:unE, employer:unR },
-    { key:'ind', name:'산재보험', employee:0, employer:indR },
+    { key:'ind', name:'산재보험', employee:0, employer:indR }
   ];
 }
 function sumInsurance(rows){
@@ -884,48 +931,103 @@ function calcSeverance(join, leave, last3){
   const amount = eligible ? Math.floor(avg * 30 * days / 365) : 0;
   return { start, days3, total3, avg, days, eligible, amount, span: ymdText(join, leave) };
 }
-
-/* ---------- 데이터 파생 ---------- */
-function activeMonthPay(){
-  return EMPLOYEES.map(e => ({ emp:e, gross:e.pay, ins:calcInsurance(e.pay), tax:e.tax, local:localTax(e.tax) }));
-}
-function pendingCount(){ return contracts.filter(c => c.status === 'pending').length; }
 function accrualFor(emp, baseIso){
-  const leave = parseDate(baseIso), join = parseDate(emp.join);
-  return calcSeverance(join, leave, emp.pay * 3);
+  const leave = parseDate(baseIso), join = parseDate(emp.joinDate);
+  if (!leave || !join) return { eligible:false, amount:0, avg:0, days:0, days3:0, span:'' };
+  return calcSeverance(join, leave, (Number(emp.monthlyPay) || 0) * 3);
+}
+
+/* ---------- 게이트(로딩·오류) ---------- */
+function showGate(title, msg, isError){
+  const g = $('gateBox');
+  g.hidden = false;
+  g.classList.toggle('err', !!isError);
+  $('gateTitle').textContent = title;
+  $('gateMsg').textContent = msg;
+  $('gateRetry').hidden = !isError;
+  document.querySelector('.tabs').style.display = 'none';
+  ['summary', 'staff', 'payroll', 'severance'].forEach(v => { $('view-' + v).style.display = 'none'; });
+}
+function hideGate(){
+  $('gateBox').hidden = true;
+  document.querySelector('.tabs').style.display = '';
+  ['summary', 'staff', 'payroll', 'severance'].forEach(v => { $('view-' + v).style.display = ''; });
+  setTab(state.tab);
+}
+function setLiveHeader(){
+  const badge = $('sampleBadge');
+  if (LIVE.mode === 'TEST') { badge.textContent = '테스트 모드 · 테스트 시트'; badge.className = 'badge sample'; }
+  else { badge.textContent = '실서비스 연결됨 · 운영 데이터'; badge.className = 'badge live'; }
+  const total = LIVE.employees.length + LIVE.contracts.length + LIVE.payroll.length + LIVE.leaves.length;
+  const note = $('sampleNote');
+  note.className = 'live-note' + (total ? '' : ' empty');
+  const who = (LIVE.user && (LIVE.user.name || LIVE.user.email)) ? (`<b>${esc(LIVE.user.name || LIVE.user.email)}</b>님 (${esc(LIVE.user.email || '')})`) : '';
+  note.innerHTML = total
+    ? `실서비스 연결됨 · <b>2027년_해볼락_인사원장</b> · ${who}`
+    : `실서비스 연결됨 — 아직 <b>2027년_해볼락_인사원장</b>에 입력된 직원·계약서가 <b>0건</b>이에요. 원장의 <b>직원 탭</b>에 한 줄씩 입력하시면 여기에 바로 표시돼요.`;
 }
 
 /* ---------- 렌더: 요약 ---------- */
+function setStat(id, value, sub){
+  const el = $(id);
+  el.querySelector('.stat-value').textContent = value;
+  el.querySelector('.stat-sub').textContent = sub;
+}
 function renderSummary(){
-  const pay = activeMonthPay();
-  const insAll = sumInsurance(pay.flatMap(p => p.ins));
-  const totalPay = pay.reduce((s, p) => s + p.gross, 0);
-  const regular = EMPLOYEES.filter(e => e.type === '정규직').length;
-  const temp = EMPLOYEES.length - regular;
-  const today = parseDate(SAMPLE_TODAY);
+  const todayIso = LIVE.today;
+  const today = parseDate(todayIso) || parseDate(kstDateOf(new Date().toISOString()));
+  const emps = LIVE.employees;
+  const R = activeRates();
+  const curMonth = todayIso.slice(0, 7);
+  const payRows = LIVE.payroll.filter(p => p.month === curMonth);
+  let totalPay, paySub;
+  if (payRows.length) {
+    totalPay = payRows.reduce((s, p) => s + (Number(p.gross) || 0), 0);
+    paySub = monthLabel(curMonth) + ' 급여대장 지급액 합계';
+  } else {
+    totalPay = emps.reduce((s, e) => s + (Number(e.monthlyPay) || 0), 0);
+    paySub = monthLabel(curMonth) + ' 예상 (직원 월급 합계 · 급여대장 미입력)';
+  }
+  let insE = 0, insR = 0;
+  emps.forEach(e => { const t = sumInsurance(calcInsurance(e.monthlyPay, R)); insE += t.employee; insR += t.employer; });
   let accrTotal = 0, accrCount = 0;
-  EMPLOYEES.forEach(e => { const a = accrualFor(e, SAMPLE_TODAY); if (a.eligible) { accrTotal += a.amount; accrCount += 1; } });
+  emps.forEach(e => { const a = accrualFor(e, todayIso); if (a.eligible) { accrTotal += a.amount; accrCount += 1; } });
+  const regular = emps.filter(e => e.type === '정규직').length;
+  const temp = emps.length - regular;
 
-  const setStat = (id, value, sub) => {
-    const el = $(id);
-    el.querySelector('.stat-value').textContent = value;
-    el.querySelector('.stat-sub').textContent = sub;
-  };
-  setStat('stat-headcount', EMPLOYEES.length + '명', '정규직 ' + regular + '명 · 기간제 ' + temp + '명 · 기준일 ' + SAMPLE_TODAY);
-  setStat('stat-payroll', fmtWon(totalPay), '2026년 12월 지급액 합계 (샘플)');
-  setStat('stat-insurance', fmtWon(insAll.total), '근로자 ' + fmtWon(insAll.employee) + ' + 사업주 ' + fmtWon(insAll.employer));
-  setStat('stat-severance', fmtWon(accrTotal), '1년 이상 ' + accrCount + '명 추계 · ' + SAMPLE_TODAY + ' 기준');
+  setStat('stat-headcount', emps.length + '명', emps.length ? ('정규직 ' + regular + '명 · 기간제 ' + temp + '명 · 기준일 ' + todayIso) : '직원 탭에 등록된 직원이 없어요 · ' + todayIso);
+  setStat('stat-payroll', fmtWon(totalPay), paySub);
+  setStat('stat-insurance', fmtWon(insE + insR), '근로자 ' + fmtWon(insE) + ' + 사업주 ' + fmtWon(insR));
+  setStat('stat-severance', fmtWon(accrTotal), emps.length ? ('1년 이상 ' + accrCount + '명 추계 · ' + todayIso + ' 기준') : '직원 없음 · ' + todayIso + ' 기준');
 
-  const dday = iso => dayDiff(today, parseDate(iso));
   const alerts = [];
-  const e4 = EMP_BY_ID.e4, e3 = EMP_BY_ID.e3, e2 = EMP_BY_ID.e2;
-  alerts.push({ lv:'red', ic:'⏳', title:'계약 만료 D-' + dday(e4.end), sub:e4.name + ' · 기간제 ' + e4.end + '까지', dday:'D-' + dday(e4.end) });
-  alerts.push({ lv:'amber', ic:'⏳', title:'계약 만료 D-' + dday(e3.end), sub:e3.name + ' · ' + e3.end + '까지 · 만료일 퇴사 시 근속 365일(퇴직금 대상 경계)', dday:'D-' + dday(e3.end) });
-  const pn = pendingCount();
-  alerts.push({ lv:'yellow', ic:'✍', title:'근로계약서 미확정 ' + pn + '건', sub:'최하늘(샘플) — 파일 버전 확인 후 직접 첨부·확정', dday:'확인 필요' });
-  alerts.push({ lv:'green', ic:'🎉', title:'근속 2주년 D-' + dday('2027-01-06'), sub:e2.name + ' · 2027-01-06', dday:'D-' + dday('2027-01-06') });
+  emps.forEach(e => {
+    if (!e.endDate) return;
+    const dt = parseDate(e.endDate);
+    if (!dt) return;
+    const d = dayDiff(today, dt);
+    if (d < 0) alerts.push({ lv:'red', ic:'⏳', title:'계약 만료일 지남 (' + (-d) + '일)', sub:e.name + ' · 기간제 ' + e.endDate, dday:'만료' });
+    else if (d <= 60) alerts.push({ lv: d <= 14 ? 'red' : 'amber', ic:'⏳', title:'계약 만료 D-' + d, sub:e.name + ' · 기간제 ' + e.endDate + '까지', dday:'D-' + d });
+  });
+  const pending = LIVE.contracts.filter(c => c.status === 'pending');
+  if (pending.length) {
+    const names = Array.from(new Set(pending.map(c => empName(c.empId)))).join(', ');
+    alerts.push({ lv:'yellow', ic:'✍', title:'근로계약서 미확정 ' + pending.length + '건', sub:names + ' — 파일 버전 확인 후 직접 확정', dday:'확인 필요' });
+  }
+  emps.forEach(e => {
+    const j = parseDate(e.joinDate);
+    if (!j) return;
+    const y = today.getUTCFullYear();
+    let ann = new Date(Date.UTC(y, j.getUTCMonth(), j.getUTCDate()));
+    if (ann.getTime() < today.getTime()) ann = new Date(Date.UTC(y + 1, j.getUTCMonth(), j.getUTCDate()));
+    const dd = dayDiff(today, ann);
+    const years = ann.getUTCFullYear() - j.getUTCFullYear();
+    if (dd <= 60 && years >= 1) alerts.push({ lv:'green', ic:'🎉', title:'근속 ' + years + '주년 D-' + dd, sub:e.name + ' · ' + isoOf(ann), dday:'D-' + dd });
+  });
+  alerts.sort((a, b) => ({ red:0, amber:1, yellow:2, green:3 }[a.lv] - { red:0, amber:1, yellow:2, green:3 }[b.lv]));
 
-  $('alertList').innerHTML = alerts.map(a => `
+  $('alertAsOf').textContent = todayIso + ' 기준 · 실서비스';
+  $('alertList').innerHTML = alerts.length ? alerts.slice(0, 12).map(a => `
     <li class="alert lv-${a.lv}" data-alert="${esc(a.title)}">
       <span class="alert-ic" aria-hidden="true">${a.ic}</span>
       <div class="alert-body">
@@ -933,12 +1035,19 @@ function renderSummary(){
         <span class="alert-sub">${esc(a.sub)}</span>
       </div>
       <span class="alert-dday">${esc(a.dday)}</span>
-    </li>`).join('');
+    </li>`).join('')
+    : `<li class="alert lv-green" data-alert="지금 챙길 알림이 없어요">
+        <span class="alert-ic" aria-hidden="true">✓</span>
+        <div class="alert-body">
+          <b class="alert-title">지금 챙길 알림이 없어요</b>
+          <span class="alert-sub">${emps.length ? '계약 만료·미확정 계약서·근속 주년이 모두 정리돼 있어요.' : '직원 탭에 직원을 등록하면 계약 만료·계약서 미확정·근속 주년 알림이 여기에 떠요.'}</span>
+        </div>
+      </li>`;
 }
 
 /* ---------- 렌더: 직원·계약 ---------- */
 function ctSummary(empId){
-  const list = contracts.filter(c => c.empId === empId);
+  const list = LIVE.contracts.filter(c => c.empId === empId);
   const v = list.filter(c => c.status === 'valid').length;
   const p = list.filter(c => c.status === 'pending').length;
   const past = list.filter(c => c.status === 'past').length;
@@ -948,136 +1057,171 @@ function ctSummary(empId){
   if (past > 0) parts.push('참고 ' + past);
   return { text: parts.join(' · ') || '계약서 없음', pending:false };
 }
-
 function renderEmployees(){
-  const today = parseDate(SAMPLE_TODAY);
-  $('empCount').textContent = EMPLOYEES.length + '명';
-  $('empList').innerHTML = EMPLOYEES.map(e => {
+  const today = parseDate(LIVE.today) || parseDate(kstDateOf(new Date().toISOString()));
+  const emps = LIVE.employees;
+  $('empCount').textContent = emps.length + '명';
+  if (!emps.length) {
+    $('empList').innerHTML = `<li class="empty-box"><b>아직 등록된 직원이 없어요.</b><br>
+      <b>2027년_해볼락_인사원장 → 직원 탭</b>에 한 줄씩 입력하시면(직원 ID · 이름 · 담당 업무 · 고용형태 · 입사일 · 월급(세전) …) 여기에 바로 표시돼요.</li>`;
+    return;
+  }
+  $('empList').innerHTML = emps.map(e => {
     const cs = ctSummary(e.id);
-    const join = parseDate(e.join);
-    const span = ymdText(join, today);
-    const endTxt = e.end ? '계약만료 ' + e.end + ' (D-' + dayDiff(today, parseDate(e.end)) + ')' : '기간 제한 없음';
+    const join = parseDate(e.joinDate);
+    const span = join ? ymdText(join, today) : '—';
+    let endTxt = '기간 제한 없음';
+    if (e.endDate) {
+      const dt = parseDate(e.endDate);
+      if (dt) { const d = dayDiff(today, dt); endTxt = '계약만료 ' + e.endDate + (d >= 0 ? ' (D-' + d + ')' : ' (만료 ' + (-d) + '일)'); }
+      else endTxt = '계약만료 ' + e.endDate;
+    }
+    const leaveLeft = (e.leave && e.leave.left !== null && e.leave.left !== undefined) ? e.leave.left + '일' : '—';
+    const typeCls = e.type === '정규직' ? 'cg-regular' : 'cg-temp';
     return `
-    <li class="emp" data-emp="${e.id}">
+    <li class="emp" data-emp="${esc(e.id)}">
       <div class="emp-top">
-        <div class="emp-id"><b class="emp-name">${esc(e.name)}</b><span class="chip ${e.type === '정규직' ? 'cg-regular' : 'cg-temp'}">${esc(e.type)}</span></div>
+        <div class="emp-id"><b class="emp-name">${esc(e.name || e.id)}</b><span class="chip ${typeCls}">${esc(e.type || '—')}</span></div>
         <span class="emp-ct${cs.pending ? ' has-pending' : ''}">${esc(cs.text)}</span>
       </div>
-      <p class="emp-role">${esc(e.role)} · 입사 ${esc(e.join)} (근속 ${esc(span)})</p>
-      <p class="emp-meta">월급 <b>${fmtWon(e.pay)}</b> · ${esc(endTxt)} · 연차 잔여 <b>${e.leave.left}일</b></p>
+      <p class="emp-role">${esc(e.role || '담당 업무 미입력')} · 입사 ${esc(e.joinDate || '—')} (근속 ${esc(span)})</p>
+      <p class="emp-meta">월급 <b>${fmtWon(e.monthlyPay)}</b> · ${esc(endTxt)} · 연차 잔여 <b>${esc(leaveLeft)}</b></p>
     </li>`;
   }).join('');
 }
-
 function ctMetaText(c){
-  const emp = EMP_BY_ID[c.empId];
-  const parts = [emp ? emp.name : c.empId];
-  if (c.signed) parts.push('체결 ' + c.signed);
-  if (c.start) parts.push('기간 ' + c.start + ' ~ ' + (c.end || '계속'));
+  const parts = [empName(c.empId)];
+  if (c.signedDate) parts.push('체결 ' + c.signedDate);
+  if (c.periodStart) parts.push('기간 ' + c.periodStart + ' ~ ' + (c.periodEnd || '계속'));
   if (c.note) parts.push(c.note);
   return parts.join(' · ');
 }
-
-const CT_STATUS = { valid:'유효본', past:'과거·참고용', pending:'미확정' };
-
 function renderContracts(){
-  const counts = { ALL: contracts.length, valid:0, past:0, pending:0 };
-  contracts.forEach(c => { counts[c.status] += 1; });
+  const listAll = LIVE.contracts;
+  const counts = { ALL: listAll.length, valid:0, past:0, pending:0 };
+  listAll.forEach(c => { if (counts[c.status] !== undefined) counts[c.status] += 1; });
   document.querySelectorAll('#ctFilter .fchip').forEach(b => {
     const k = b.dataset.ctfilter;
     const label = k === 'ALL' ? '전체' : CT_STATUS[k];
     b.textContent = label + ' ' + counts[k];
     b.setAttribute('aria-pressed', state.ctFilter === k ? 'true' : 'false');
   });
-  $('contractCount').textContent = contracts.length + '건';
+  $('contractCount').textContent = listAll.length + '건';
 
   const CT_ORDER = { pending:0, valid:1, past:2 };
-  const list = contracts
+  const list = listAll
     .filter(c => state.ctFilter === 'ALL' || c.status === state.ctFilter)
     .slice()
-    .sort((a, b) => CT_ORDER[a.status] - CT_ORDER[b.status]);
-  $('ctList').innerHTML = list.map(c => {
-    const isPending = c.status === 'pending';
-    const actions = isPending ? `
-      <div class="ct-actions">
-        <button class="btn primary sm" type="button" data-ct-act="valid" data-ct="${c.id}">유효본으로 확정 (모의)</button>
-        <button class="btn ghost sm" type="button" data-ct-act="past" data-ct="${c.id}">과거·참고용으로 (모의)</button>
-      </div>` : '';
-    const confirmBadge = c.status === 'valid' ? `<span class="badge-confirm">✍ 사용자가 직접 첨부·확정</span>` : '';
-    return `
-    <li class="ct" data-ct="${c.id}" data-status="${c.status}" data-emp="${c.empId}">
-      <div class="ct-top">
-        <span class="ct-file">${esc(c.name)}</span>
-        <span class="badge-status st-${c.status}">${CT_STATUS[c.status]}</span>
-      </div>
-      <p class="ct-meta">${esc(ctMetaText(c))}</p>
-      <div class="ct-badges">${confirmBadge}</div>
-      ${actions}
-    </li>`;
-  }).join('');
-  if (list.length === 0) $('ctList').innerHTML = '<li class="ct" style="text-align:center; color:var(--muted); border-style:dashed"><p class="ct-meta" style="margin:4px 0">이 상태의 계약서가 없어요.</p></li>';
+    .sort((a, b) => (CT_ORDER[a.status] - CT_ORDER[b.status]) || String(a.id).localeCompare(String(b.id)));
+  if (!list.length) {
+    $('ctList').innerHTML = listAll.length
+      ? '<li class="empty-box">이 상태의 계약서가 없어요.</li>'
+      : `<li class="empty-box"><b>아직 등록된 근로계약서가 없어요.</b><br>
+          <b>2027년_해볼락_인사원장 → 근로계약서 탭</b>에 입력하시거나, 위 <b>＋ 계약서 자리 추가</b>로 자리를 만들 수 있어요.
+          ${LIVE.canConfirmContract ? '' : '<br>계약서 상태 확정은 백승열님만 할 수 있어요.'}</li>`;
+  } else {
+    $('ctList').innerHTML = list.map(c => {
+      const isPending = c.status === 'pending';
+      let actions = '';
+      if (isPending) {
+        actions = LIVE.canConfirmContract
+          ? `<div class="ct-actions">
+               <button class="btn primary sm" type="button" data-ct-act="valid" data-ct="${esc(c.id)}">유효본으로 확정</button>
+               <button class="btn ghost sm" type="button" data-ct-act="past" data-ct="${esc(c.id)}">과거·참고용으로</button>
+             </div>`
+          : `<p class="ct-lock">계약서 상태 확정은 백승열님만 할 수 있어요.</p>`;
+      }
+      const confirmBadge = c.status === 'valid'
+        ? `<span class="badge-confirm">✍ 사용자가 직접 첨부·확정</span>${c.confirmedBy ? `<span class="ct-confirm-meta">${esc(c.confirmedBy)}${c.confirmedAt ? ' · ' + esc(c.confirmedAt) : ''}</span>` : ''}`
+        : '';
+      const fileLink = c.fileLink ? ` <a class="ct-link" href="${esc(c.fileLink)}" target="_blank" rel="noopener noreferrer">파일 열기 ↗</a>` : '';
+      return `
+      <li class="ct" data-ct="${esc(c.id)}" data-status="${esc(c.status)}" data-emp="${esc(c.empId)}">
+        <div class="ct-top">
+          <span class="ct-file">${esc(c.name)}${fileLink}</span>
+          <span class="badge-status st-${esc(c.status)}">${CT_STATUS[c.status] || esc(c.statusLabel || c.status)}</span>
+        </div>
+        <p class="ct-meta">${esc(ctMetaText(c))}</p>
+        <div class="ct-badges">${confirmBadge}</div>
+        ${actions}
+      </li>`;
+    }).join('');
+  }
   renderEmployees();
 }
-
 function renderLeaves(){
-  $('leaveList').innerHTML = leaveMemos.map((m, i) => `<li class="${i >= LEAVES_SEED.length ? 'memo' : ''}">${esc(m)}</li>`).join('');
+  const list = LIVE.leaves;
+  if (!list.length) {
+    $('leaveList').innerHTML = '<li class="empty-li">아직 연차·휴가 메모가 없어요 — 아래에 적으면 <b>2027년_해볼락_인사원장 → 연차메모 탭</b>에 저장돼요.</li>';
+    return;
+  }
+  $('leaveList').innerHTML = list.map(m => {
+    const meta = [m.createdBy, m.createdAt].filter(Boolean).join(' · ');
+    const who = m.empId ? esc(empName(m.empId)) + ' · ' : '';
+    return `<li>${who}${esc(m.text)}${meta ? `<span class="leave-meta">${esc(meta)}</span>` : ''}</li>`;
+  }).join('');
 }
 
 /* ---------- 렌더: 급여·4대보험 ---------- */
 function monthLabel(m){
-  const [y, mo] = m.split('-');
+  if (!m) return '—';
+  const [y, mo] = String(m).split('-');
   return y + '년 ' + Number(mo) + '월';
 }
-
+function payrollMonths(){
+  const set = new Set((LIVE.payroll || []).map(p => p.month).filter(Boolean));
+  if (!set.size) { const cm = (LIVE.today || '').slice(0, 7); if (cm) set.add(cm); }
+  return Array.from(set).sort().reverse();
+}
+function syncMonthSelect(){
+  const months = payrollMonths();
+  if (!state.month || months.indexOf(state.month) < 0) state.month = months[0] || '';
+  const cur = (LIVE.today || '').slice(0, 7);
+  $('monthSelect').innerHTML = months.map(m => `<option value="${esc(m)}">${esc(monthLabel(m))}${m === cur ? ' (이번 달)' : ''}</option>`).join('');
+  $('monthSelect').value = state.month;
+}
 function renderPayroll(){
-  const pay = activeMonthPay();
-  const totGross = pay.reduce((s, p) => s + p.gross, 0);
-  let totInsE = 0, totTax = 0, totLocal = 0, totNet = 0;
-  pay.forEach(p => {
-    const ie = sumInsurance(p.ins).employee;
-    totInsE += ie; totTax += p.tax; totLocal += p.local;
-    totNet += p.gross - ie - p.tax - p.local;
+  syncMonthSelect();
+  const m = state.month;
+  const rows = LIVE.payroll.filter(p => p.month === m);
+  let totGross = 0, totDeduct = 0, totNet = 0;
+  rows.forEach(p => {
+    const g = Number(p.gross) || 0, ins = Number(p.insEmployee) || 0, tax = Number(p.incomeTax) || 0, loc = Number(p.localIncomeTax) || 0;
+    const net = (p.netPay !== null && p.netPay !== undefined) ? Number(p.netPay) : (g - ins - tax - loc);
+    totGross += g; totDeduct += (ins + tax + loc); totNet += net;
   });
-  const totDeduct = totInsE + totTax + totLocal;
-  $('payrollCount').textContent = pay.length + '명';
-  $('payrollMonthLabel').textContent = monthLabel(state.month) + ' · 샘플';
+  $('payrollCount').textContent = rows.length + '명';
+  $('payrollMonthLabel').textContent = monthLabel(m) + (rows.length ? '' : ' · 기록 없음');
   $('pt-gross').textContent = fmtWon(totGross);
   $('pt-deduct').textContent = fmtWon(totDeduct);
   $('pt-net').textContent = fmtWon(totNet);
 
-  $('payList').innerHTML = pay.map(p => {
-    const insE = sumInsurance(p.ins).employee;
-    const net = p.gross - insE - p.tax - p.local;
-    return `
-    <li class="pay-row" data-emp="${p.emp.id}">
-      <div class="pay-top">
-        <div class="pay-who"><b class="pay-name">${esc(p.emp.name)}</b><span class="chip ${p.emp.type === '정규직' ? 'cg-regular' : 'cg-temp'}">${esc(p.emp.type)}</span></div>
-        <span class="pay-net"><span>실수령</span><strong class="num pay-net-val">${fmtWon(net)}</strong></span>
-      </div>
-      <dl class="pay-grid">
-        <div><dt>지급액</dt><dd class="num">${fmtWon(p.gross)}</dd></div>
-        <div><dt>4대 보험(근로자)</dt><dd class="num">−${fmtWon(insE)}</dd></div>
-        <div><dt>소득세</dt><dd class="num">−${fmtWon(p.tax)}</dd></div>
-        <div><dt>지방소득세</dt><dd class="num">−${fmtWon(p.local)}</dd></div>
-      </dl>
-    </li>`;
-  }).join('');
-
+  if (!rows.length) {
+    $('payList').innerHTML = `<li class="empty-box"><b>${esc(monthLabel(m))} 급여대장 기록이 없어요.</b><br>
+      <b>2027년_해볼락_인사원장 → 급여대장 탭</b>에 월 · 직원 ID · 지급액(세전) · 4대보험(근로자/사업주) · 소득세 · 지방소득세 · 실수령액을 입력하시면 여기에 표시돼요.</li>`;
+  } else {
+    $('payList').innerHTML = rows.map(p => {
+      const e = empById(p.empId);
+      const name = e ? e.name : (p.empId || '—');
+      const type = e ? e.type : '';
+      const g = Number(p.gross) || 0, ins = Number(p.insEmployee) || 0, tax = Number(p.incomeTax) || 0, loc = Number(p.localIncomeTax) || 0;
+      const net = (p.netPay !== null && p.netPay !== undefined) ? Number(p.netPay) : (g - ins - tax - loc);
+      return `
+      <li class="pay-row" data-emp="${esc(p.empId)}">
+        <div class="pay-top">
+          <div class="pay-who"><b class="pay-name">${esc(name)}</b>${type ? `<span class="chip ${type === '정규직' ? 'cg-regular' : 'cg-temp'}">${esc(type)}</span>` : ''}</div>
+          <span class="pay-net"><span>실수령</span><strong class="num pay-net-val">${fmtWon(net)}</strong></span>
+        </div>
+        <dl class="pay-grid">
+          <div><dt>지급액</dt><dd class="num">${fmtWon(g)}</dd></div>
+          <div><dt>4대 보험(근로자)</dt><dd class="num">−${fmtWon(ins)}</dd></div>
+          <div><dt>소득세</dt><dd class="num">−${fmtWon(tax)}</dd></div>
+          <div><dt>지방소득세</dt><dd class="num">−${fmtWon(loc)}</dd></div>
+        </dl>
+      </li>`;
+    }).join('');
+  }
   renderInsurance();
-}
-
-function renderInsurance(){
-  const sel = state.insEmp;
-  const rowsBase = sel === 'ALL'
-    ? sumRowsByKey(EMPLOYEES.map(e => calcInsurance(e.pay)))
-    : calcInsurance(EMP_BY_ID[sel].pay);
-  const t = sumInsurance(rowsBase);
-  const cell = v => v === 0 ? '<span class="num zero">—</span>' : '<span class="num">' + fmtNum(v) + '</span>';
-  $('insTable').innerHTML = `
-    <div class="ins-row ins-head" role="row"><span role="columnheader">항목</span><span role="columnheader">근로자</span><span role="columnheader">사업주</span><span role="columnheader">합계</span></div>
-    ${rowsBase.map(r => `<div class="ins-row" role="row" data-key="${r.key}"><span role="cell">${esc(r.name)}</span>${cell(r.employee)}${cell(r.employer)}${cell(r.employee + r.employer)}</div>`).join('')}
-    <div class="ins-row ins-total" role="row" data-key="total"><span role="cell">합계</span><span class="num" data-cell="emp">${fmtNum(t.employee)}</span><span class="num" data-cell="empr">${fmtNum(t.employer)}</span><span class="num" data-cell="all">${fmtNum(t.total)}</span></div>
-    <p class="table-note" style="grid-column:1 / -1">단위: 원 · ${sel === 'ALL' ? '전체 4명 합계' : esc(EMP_BY_ID[sel].name) + ' 1명 기준'} (월 급여 기준 · 샘플)</p>`;
 }
 function sumRowsByKey(rowSets){
   const keys = ['pen', 'health', 'care', 'unemp', 'ind'];
@@ -1087,26 +1231,68 @@ function sumRowsByKey(rowSets){
     return { key:k, name, employee:e, employer:r };
   });
 }
+function renderInsurance(){
+  const emps = LIVE.employees;
+  if (state.insEmp !== 'ALL' && !empById(state.insEmp)) state.insEmp = 'ALL';
+  $('insEmp').innerHTML = `<option value="ALL">전체 ${emps.length}명</option>` + emps.map(e => `<option value="${esc(e.id)}">${esc(e.name || e.id)}</option>`).join('');
+  $('insEmp').value = state.insEmp;
+
+  const R = activeRates();
+  const rateTxt = (R.fallback
+    ? '보험요율 탭에 ' + LIVE.year + '년 요율이 없어 <b>2026 샘플 요율</b>로 계산 중이에요 — 보험요율 탭에 한 줄 추가해 주세요. '
+    : esc(String(R.year)) + '년 요율 기준 (보험요율 탭) · ')
+    + '국민연금 ' + pct(R.penEmployee) + '%/' + pct(R.penEmployer) + '% · 건강보험 ' + pct(R.health) + '%(각) · 장기요양 건강보험료의 ' + pct(R.careRatio) + '% · 고용보험 근로자 ' + pct(R.unempEmployee) + '% / 사업주 ' + pct(R.unempEmployer) + '% · 산재 ' + pct(R.industrial) + '%(사업주 전액) · 10원 미만 절사.';
+  $('insRatesNote').innerHTML = rateTxt;
+
+  if (!emps.length) {
+    $('insTable').innerHTML = `<div class="empty-box" style="grid-column:1 / -1"><b>직원이 없어 4대 보험을 계산할 수 없어요.</b><br>2027년_해볼락_인사원장 → 직원 탭에 월급(세전)을 입력하시면 여기에 표시돼요.</div>`;
+    return;
+  }
+  const sel = state.insEmp;
+  const rowsBase = sel === 'ALL'
+    ? sumRowsByKey(emps.map(e => calcInsurance(e.monthlyPay, R)))
+    : calcInsurance(empById(sel).monthlyPay, R);
+  const t = sumInsurance(rowsBase);
+  const cell = v => v === 0 ? '<span class="num zero">—</span>' : '<span class="num">' + fmtNum(v) + '</span>';
+  $('insTable').innerHTML = `
+    <div class="ins-row ins-head" role="row"><span role="columnheader">항목</span><span role="columnheader">근로자</span><span role="columnheader">사업주</span><span role="columnheader">합계</span></div>
+    ${rowsBase.map(r => `<div class="ins-row" role="row" data-key="${r.key}"><span role="cell">${esc(r.name)}</span>${cell(r.employee)}${cell(r.employer)}${cell(r.employee + r.employer)}</div>`).join('')}
+    <div class="ins-row ins-total" role="row" data-key="total"><span role="cell">합계</span><span class="num" data-cell="emp">${fmtNum(t.employee)}</span><span class="num" data-cell="empr">${fmtNum(t.employer)}</span><span class="num" data-cell="all">${fmtNum(t.total)}</span></div>
+    <p class="table-note" style="grid-column:1 / -1">단위: 원 · ${sel === 'ALL' ? '전체 ' + emps.length + '명 합계' : esc(empById(sel).name) + ' 1명 기준'} (직원 탭 월급 기준)</p>`;
+}
 
 /* ---------- 렌더: 퇴직금 ---------- */
+function renderPresets(){
+  const emps = LIVE.employees;
+  $('calcPresets').innerHTML = emps.map(e => `<button type="button" class="preset" data-preset="${esc(e.id)}" aria-pressed="false">${esc(e.name || e.id)}</button>`).join('');
+}
 function renderAccrual(){
-  const today = parseDate(SAMPLE_TODAY);
-  $('accrualAsOf').textContent = SAMPLE_TODAY + ' 기준 · 샘플';
-  $('accrualList').innerHTML = EMPLOYEES.map(e => {
-    const a = accrualFor(e, SAMPLE_TODAY);
+  const todayIso = LIVE.today;
+  const today = parseDate(todayIso) || parseDate(kstDateOf(new Date().toISOString()));
+  $('accrualAsOf').textContent = todayIso + ' 기준 · 실서비스';
+  if (!LIVE.employees.length) {
+    $('accrualList').innerHTML = '<li class="empty-box"><b>직원이 없어 퇴직금 추계가 없어요.</b><br>2027년_해볼락_인사원장 → 직원 탭에 입사일 · 월급(세전)을 입력하시면 여기에 표시돼요.</li>';
+    return;
+  }
+  $('accrualList').innerHTML = LIVE.employees.map(e => {
+    const a = accrualFor(e, todayIso);
     const chip = a.eligible ? '<span class="chip chip-on">대상 ✓</span>' : '<span class="chip chip-off">1년 미만 · 대상 아님</span>';
     let note = '';
-    if (!a.eligible && e.end) {
-      const atEnd = calcSeverance(parseDate(e.join), parseDate(e.end), e.pay * 3);
-      if (atEnd.eligible) note = '계약만료일(' + e.end + ') 퇴사 시 ' + atEnd.days + '일 — 퇴직금 대상 경계';
+    if (!a.eligible && e.endDate) {
+      const j = parseDate(e.joinDate), ed = parseDate(e.endDate);
+      if (j && ed) {
+        const atEnd = calcSeverance(j, ed, (Number(e.monthlyPay) || 0) * 3);
+        if (atEnd.eligible) note = '계약만료일(' + e.endDate + ') 퇴사 시 ' + atEnd.days + '일 — 퇴직금 대상 경계';
+      }
     }
+    const join = parseDate(e.joinDate);
     return `
-    <li class="accrual" data-emp="${e.id}">
+    <li class="accrual" data-emp="${esc(e.id)}">
       <div class="accrual-top">
-        <div class="accrual-who"><b class="accrual-name">${esc(e.name)}</b>${chip}</div>
+        <div class="accrual-who"><b class="accrual-name">${esc(e.name || e.id)}</b>${chip}</div>
         <span class="accrual-amount num${a.eligible ? '' : ' off'}">${fmtWon(a.amount)}</span>
       </div>
-      <p class="accrual-meta">근속 <b>${fmtNum(a.days)}일</b>(${esc(ymdText(parseDate(e.join), today))}) · 1일 평균 <b>${fmtWon(a.avg)}</b> · 최근 3개월 ${a.days3}일</p>
+      <p class="accrual-meta">근속 <b>${fmtNum(a.days)}일</b>(${esc(join ? ymdText(join, today) : '—')}) · 1일 평균 <b>${fmtWon(a.avg)}</b> · 최근 3개월 ${a.days3}일</p>
       ${note ? `<p class="accrual-note">${esc(note)}</p>` : ''}
     </li>`;
   }).join('');
@@ -1120,7 +1306,6 @@ function setCalcEmpty(){
   $('calc-formula').textContent = '날짜와 임금을 바르게 입력하면 바로 계산돼요.';
   $('calcAmountBox').classList.add('is-off');
 }
-
 function updateCalc(){
   const errEl = $('calcError');
   errEl.hidden = true;
@@ -1154,7 +1339,6 @@ function updateCalc(){
     ? fmtWon(r.avg) + ' × 30일 × ' + fmtNum(r.days) + '/365 = ' + fmtWon(r.amount)
     : '1년(365일) 이상 근로하면 지급 대상이에요 · 지금은 ' + fmtNum(r.days) + '일';
 }
-
 function setCalcMode(mode){
   if (mode === state.calcMode) return;
   const w = Number($('calc-wage').value) || 0;
@@ -1169,24 +1353,48 @@ function setCalcMode(mode){
   }
   updateCalc();
 }
-
 function applyPreset(empId){
-  const e = EMP_BY_ID[empId];
+  const e = empById(empId);
   if (!e) return;
-  $('calc-join').value = e.join;
-  $('calc-leave').value = e.end || '2026-12-31';
+  $('calc-join').value = e.joinDate || '';
+  $('calc-leave').value = e.endDate || LIVE.today || '';
   document.querySelectorAll('#calcPresets .preset').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === empId ? 'true' : 'false'));
   if (state.calcMode !== 'monthly') {
     state.calcMode = 'monthly';
     document.querySelectorAll('.seg2 .seg-btn').forEach(b => b.setAttribute('aria-selected', b.dataset.calcmode === 'monthly' ? 'true' : 'false'));
     $('calc-wage-label').textContent = '월급 (세전)';
   }
-  $('calc-wage').value = e.pay;
+  $('calc-wage').value = (e.monthlyPay !== null && e.monthlyPay !== undefined) ? e.monthlyPay : '';
   updateCalc();
 }
-
 function clearPresetMarks(){
   document.querySelectorAll('#calcPresets .preset').forEach(b => b.setAttribute('aria-pressed', 'false'));
+}
+
+/* ---------- 전체 다시 그리기 ---------- */
+function applyAll(all){
+  LIVE.employees = Array.isArray(all.employees) ? all.employees : [];
+  LIVE.contracts = Array.isArray(all.contracts) ? all.contracts : [];
+  LIVE.payroll = Array.isArray(all.payroll) ? all.payroll : [];
+  LIVE.rates = Array.isArray(all.rates) ? all.rates : [];
+  LIVE.leaves = Array.isArray(all.leaves) ? all.leaves : [];
+  LIVE.counts = all.counts || {};
+  if (all.canConfirmContract !== undefined) LIVE.canConfirmContract = !!all.canConfirmContract;
+}
+function renderAll(){
+  renderSummary();
+  renderContracts();
+  renderLeaves();
+  renderPayroll();
+  renderAccrual();
+  renderPresets();
+  updateCalc();
+}
+async function reloadAll(){
+  const all = await api('getAll', {});
+  applyAll(all);
+  setLiveHeader();
+  renderAll();
 }
 
 /* ---------- 탭 ---------- */
@@ -1212,16 +1420,20 @@ function toast(msg){
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
 }
 
-/* ---------- 계약서 시트(모의) ---------- */
+/* ---------- 계약서 시트 ---------- */
 function openCtSheet(){
-  $('nc-emp').innerHTML = EMPLOYEES.map(e => `<option value="${e.id}">${esc(e.name)} · ${esc(e.type)}</option>`).join('');
-  $('nc-emp').value = 'e4';
+  if (!LIVE.employees.length) {
+    toast('먼저 2027년_해볼락_인사원장의 직원 탭에 직원을 등록해 주세요');
+    return;
+  }
+  $('nc-emp').innerHTML = LIVE.employees.map(e => `<option value="${esc(e.id)}">${esc(e.name || e.id)}${e.type ? ' · ' + esc(e.type) : ''}</option>`).join('');
+  const can = LIVE.canConfirmContract;
+  $('nc-status').innerHTML = '<option value="pending" selected>미확정</option>' + (can ? '<option value="valid">유효본</option><option value="past">과거·참고용</option>' : '');
   $('nc-name').value = '';
   $('nc-note').value = '';
-  $('nc-status').value = 'pending';
   $('ctError').hidden = true;
   $('ctSheet').hidden = false;
   $('ctBackdrop').hidden = false;
@@ -1233,23 +1445,35 @@ function closeCtSheet(){
   $('ctBackdrop').hidden = true;
   document.body.classList.remove('sheet-open');
 }
-function submitContract(e){
+let ctBusy = false;
+async function submitContract(e){
   e.preventDefault();
+  if (ctBusy) return;
   const errEl = $('ctError');
   errEl.hidden = true;
   const empId = $('nc-emp').value;
   const name = $('nc-name').value.trim();
   const status = $('nc-status').value;
   const note = $('nc-note').value.trim();
+  if (!empId) { errEl.textContent = '직원을 골라 주세요.'; errEl.hidden = false; return; }
   if (!name) { errEl.textContent = '계약서 이름(파일 자리)을 입력해 주세요.'; errEl.hidden = false; return; }
-  if (status === 'valid' && contracts.some(c => c.empId === empId && c.status === 'valid')) {
+  if (status === 'valid' && LIVE.contracts.some(c => c.empId === empId && c.status === 'valid')) {
     errEl.textContent = '이미 유효본이 있어요. 다른 계약서를 먼저 과거·참고용으로 바꿔 주세요.'; errEl.hidden = false; return;
   }
-  contractSeq += 1;
-  contracts.push({ id:'c' + contractSeq, empId, name, status, signed:'', start:'', end:'', note: note || '직접 추가한 자리 (샘플)' });
-  closeCtSheet();
-  renderContracts();
-  toast('계약서 자리를 추가했어요 (모의 · 실제 파일은 붙지 않아요)');
+  ctBusy = true;
+  $('ctSubmit').disabled = true;
+  try {
+    await api('createContract', { empId: empId, name: name, status: status, note: note });
+    closeCtSheet();
+    await reloadAll();
+    toast('계약서 자리를 저장했어요 — 2027년_해볼락_인사원장 근로계약서 탭');
+  } catch (err) {
+    errEl.textContent = (err && err.message) || '저장하지 못했어요.';
+    errEl.hidden = false;
+  } finally {
+    ctBusy = false;
+    $('ctSubmit').disabled = false;
+  }
 }
 
 /* ---------- 이벤트 ---------- */
@@ -1268,20 +1492,27 @@ $('ctFilter').addEventListener('click', e => {
   state.ctFilter = b.dataset.ctfilter;
   renderContracts();
 });
-$('ctList').addEventListener('click', e => {
+let ctActBusy = false;
+$('ctList').addEventListener('click', async e => {
   const b = e.target.closest('[data-ct-act]');
-  if (!b) return;
-  const c = contracts.find(x => x.id === b.dataset.ct);
+  if (!b || ctActBusy) return;
+  const c = LIVE.contracts.find(x => x.id === b.dataset.ct);
   if (!c) return;
   const next = b.dataset.ctAct;
-  if (next === 'valid' && contracts.some(x => x.id !== c.id && x.empId === c.empId && x.status === 'valid')) {
+  if (next === 'valid' && LIVE.contracts.some(x => x.id !== c.id && x.empId === c.empId && x.status === 'valid')) {
     toast('이미 유효본이 있는 직원이에요 — 다른 계약서를 먼저 과거·참고용으로 바꿔 주세요');
     return;
   }
-  c.status = next;
-  if (next !== 'pending') c.confirmed = true;
-  renderContracts();
-  toast(next === 'valid' ? '유효본으로 확정했어요 (모의 · 실제 파일은 그대로예요)' : '과거·참고용으로 옮겼어요 (모의 · 실제 파일은 그대로예요)');
+  ctActBusy = true;
+  try {
+    await api('updateContract', { id: c.id, status: next });
+    await reloadAll();
+    toast(next === 'valid' ? '유효본으로 확정했어요 — 원장에 저장했어요' : '과거·참고용으로 옮겼어요 — 원장에 저장했어요');
+  } catch (err) {
+    toast((err && err.message) || '저장하지 못했어요');
+  } finally {
+    ctActBusy = false;
+  }
 });
 $('addContractBtn').addEventListener('click', openCtSheet);
 $('ctCancel').addEventListener('click', closeCtSheet);
@@ -1289,15 +1520,27 @@ $('ctCancel2').addEventListener('click', closeCtSheet);
 $('ctBackdrop').addEventListener('click', closeCtSheet);
 $('ctForm').addEventListener('submit', submitContract);
 
-$('leaveForm').addEventListener('submit', e => {
+let leaveBusy = false;
+$('leaveForm').addEventListener('submit', async e => {
   e.preventDefault();
+  if (leaveBusy) return;
   const input = $('leaveInput');
   const v = input.value.trim();
-  if (!v) return;
-  leaveMemos.push('메모 · ' + v);
-  input.value = '';
-  renderLeaves();
-  toast('연차·휴가 메모를 추가했어요 (이 화면에만 남아요)');
+  if (!v) { toast('메모 내용을 입력해 주세요'); return; }
+  if (v.length > 60) { toast('메모는 60자 이내로 입력해 주세요'); return; }
+  leaveBusy = true;
+  $('leaveAddBtn').disabled = true;
+  try {
+    await api('createLeaveMemo', { text: v });
+    input.value = '';
+    await reloadAll();
+    toast('연차·휴가 메모를 저장했어요 — 2027년_해볼락_인사원장 연차메모 탭');
+  } catch (err) {
+    toast((err && err.message) || '저장하지 못했어요');
+  } finally {
+    leaveBusy = false;
+    $('leaveAddBtn').disabled = false;
+  }
 });
 
 $('monthSelect').addEventListener('change', () => { state.month = $('monthSelect').value; renderPayroll(); });
@@ -1317,15 +1560,32 @@ $('calcForm').addEventListener('submit', e => e.preventDefault());
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('ctSheet').hidden) closeCtSheet();
 });
+$('gateRetry').addEventListener('click', () => { boot(); });
 
-/* ---------- boot ---------- */
-renderSummary();
-renderContracts();
-renderLeaves();
-renderPayroll();
-updateCalc();
-renderAccrual();
-setTab('summary');
+/* ---------- boot — /api 연결 ---------- */
+async function boot(){
+  showGate('불러오는 중…', '2027년_해볼락_인사원장을 연결하는 중이에요.', false);
+  try {
+    const me = await api('me', {});
+    LIVE.user = me.user || {};
+    LIVE.mode = me.mode || '';
+    LIVE.year = me.year || 2027;
+    LIVE.today = kstDateOf(me.serverTime || new Date().toISOString());
+    LIVE.canConfirmContract = !!(me.user && me.user.canConfirmContract);
+    $('calc-leave').value = LIVE.today;
+    const all = await api('getAll', {});
+    applyAll(all);
+    LIVE.ready = true;
+    setLiveHeader();
+    hideGate();
+  } catch (err) {
+    const code = err && err.code;
+    if (code === 'UNAUTHORIZED') showGate('Google 로그인이 필요해요', (err.message || '인증이 필요해요.') + ' 페이지를 새로고침해 주세요.', true);
+    else if (code === 'FORBIDDEN') showGate('이 계정은 해볼락 인사를 볼 수 없어요', (err.message || '') + '\n관리자(백승열 · 이산하) 계정으로 로그인해 주세요.', true);
+    else showGate('인사 데이터를 불러오지 못했어요', (err && err.message) || '잠시 뒤 다시 시도해 주세요.', true);
+  }
+}
+boot();
 
 /* ---------- 홈 화면에 추가(앱 설치) — 버튼 + 플랫폼별 2컷 안내 ---------- */
 (function(){
@@ -1466,6 +1726,7 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(function () {});
   });
 }
+
 </script>
 </body>
 </html>

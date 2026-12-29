@@ -1,9 +1,0 @@
-== [1] 실서버 응답 · 헤더 ==
-== [2] TLS 인증서 ==
-  cert: hr.haebollag.com | issuer: Let's Encrypt | ~ Mar 27 01:37:34 2027 GMT
-== [3] 파일 · manifest · SW · 아이콘 ==
-== [4] Playwright 라이브 · 390×844 ==
-  saved live_hr_mobile.png
-  saved live_hr_severance.png
-
-=== LIVE RESULT: 75 PASS / 0 FAIL ===

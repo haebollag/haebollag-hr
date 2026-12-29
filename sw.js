@@ -1,7 +1,7 @@
 /* 해볼락 인사(hr.haebollag.com) 서비스워커 — 네트워크 우선(network-first), 오프라인일 때만 캐시 사용.
  * 같은 출처(same-origin) GET만 다룬다. 외부 요청·비GET은 건드리지 않는다.
- * 앱은 정적 UI만 담고(샘플 체험 모드 · 외부 API 호출 0), 모두 가상 샘플이다. */
-const CACHE = 'haebollag-hr-v1';
+ * POST /api(Cloudflare Pages Function → Apps Script)는 서비스워커가 가로채지 않는다. */
+const CACHE = 'haebollag-hr-v2';
 const SHELL = ['/', '/index.html', '/manifest.json?v=1', '/icon-192.png?v=1', '/icon-512.png?v=1',
   '/icon-maskable-512.png?v=1', '/apple-touch-icon.png?v=1', '/favicon-32.png?v=1', '/favicon-16.png?v=1', '/favicon.ico?v=1'];
 

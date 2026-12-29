@@ -40,7 +40,7 @@
 | `cloudflare/proxy-function.js` · `cloudflare/build_worker.py` | `/api` 프록시 소스(Access JWT 검증 + HMAC 봉투) · `_worker.js` 생성 스크립트 |
 | `_headers` | Cloudflare Pages 보안 헤더(CSP·HSTS·nosniff·no-cache) |
 | `.github/workflows/deploy-cloudflare-pages.yml` | `main` 푸시 시 Cloudflare Pages 자동배포 (`wrangler pages deploy dist --project-name=haebollag-hr`) — `_worker.js`·`_routes.json`·`_headers` 포함 |
-| `test/test_live_mock.py` | 로컬 Playwright 검증 (**72 PASS / 0 FAIL**) — `/api` route 모의로 빈 시트·데이터·FORBIDDEN·권한·계약 확정/추가·메모 저장 확인 · `test/run_live_mock.log` |
+| `test/test_live_mock.py` | 로컬 Playwright 검증 (**73 PASS / 0 FAIL**) — `/api` route 모의로 빈 시트·데이터·FORBIDDEN·권한·계약 확정/추가·메모 저장 확인 · `test/run_live_mock.log` |
 | `test/test_hr_gs_smoke.py` (로컬 전용 · gitignore) | Apps Script `gas/Code.gs` 순수 함수 스모크 (**102 PASS / 0 FAIL**) · `test/run_smoke_hr.log` |
 | `gas/` (로컬 전용 · gitignore) | Apps Script 백엔드 `Code.gs`·`appsscript.json` (관리자 이메일 포함 — 공개 저장소에 올리지 않음) |
 | `HR-SPEC.md` (로컬 전용 · gitignore) | 1단계 설계서 v0.1 |
@@ -49,7 +49,7 @@
 
 ```bash
 cd /workspace/haebollag-hr
-LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu python3 test/test_live_mock.py   # 72 PASS / 0 FAIL
+LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu python3 test/test_live_mock.py   # 73 PASS / 0 FAIL
 LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu python3 test/test_hr_gs_smoke.py # 102 PASS / 0 FAIL
 ```
 
